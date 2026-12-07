@@ -11,18 +11,22 @@ interface LanguageContextType {
 const LanguageContext = createContext<LanguageContextType | undefined>(undefined);
 
 export function LanguageProvider({ children }: { children: ReactNode }) {
-    const [language, setLanguage] = useState<Language>('en');
+    const [language, setLanguage] = useState<Language>('uz');
 
     useEffect(() => {
         const savedLang = localStorage.getItem('language') as Language;
         if (savedLang && (savedLang === 'en' || savedLang === 'ru' || savedLang === 'uz')) {
             setLanguage(savedLang);
+            document.documentElement.lang = savedLang;
+        } else {
+            document.documentElement.lang = 'uz';
         }
     }, []);
 
     const handleSetLanguage = (lang: Language) => {
         setLanguage(lang);
         localStorage.setItem('language', lang);
+        document.documentElement.lang = lang;
     };
 
     const t = (key: string): string => {

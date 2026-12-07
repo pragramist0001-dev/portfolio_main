@@ -1,9 +1,7 @@
-import { Mail, MapPin, Phone, Send } from 'lucide-react';
-import { Card, CardContent } from './ui/card';
-import { Button } from './ui/button';
+import { useState } from 'react';
+import { Copy, Check, ArrowUpRight, ArrowDownToLine, Send } from 'lucide-react';
 import { Input } from './ui/input';
 import { Textarea } from './ui/textarea';
-import { useState } from 'react';
 import { toast } from 'sonner';
 import { useLanguage } from '../context/LanguageContext';
 import { Loader } from './ui/loader';
@@ -17,8 +15,15 @@ export function Contact() {
     telegram: '',
     message: '',
   });
-
   const [isSubmitting, setIsSubmitting] = useState(false);
+  const [copiedField, setCopiedField] = useState<'email' | 'phone' | null>(null);
+
+  const handleCopy = (value: string, field: 'email' | 'phone') => {
+    navigator.clipboard.writeText(value);
+    setCopiedField(field);
+    toast.success(t('contact.copied'));
+    setTimeout(() => setCopiedField(null), 2000);
+  };
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -31,11 +36,8 @@ export function Contact() {
 New Contact Form Submission
 
 Name: ${formData.name}
-
 Email: ${formData.email}
-
 Phone: ${formData.phone}
-
 Telegram: ${formData.telegram || 'Not provided'}
 
 Message:
@@ -58,11 +60,11 @@ ${formData.message}
         toast.success(t('contact.form.success'));
         setFormData({ name: '', email: '', phone: '', telegram: '', message: '' });
       } else {
-        toast.error('Failed to send message. Please try again.');
+        toast.error(t('contact.form.error'));
       }
     } catch (error) {
       console.error('Error sending message:', error);
-      toast.error('An error occurred. Please try again later.');
+      toast.error(t('contact.form.error'));
     } finally {
       setIsSubmitting(false);
     }
@@ -76,157 +78,235 @@ ${formData.message}
   };
 
   return (
-    <section className="py-16 bg-gray-50 dark:bg-gray-950/50">
+    <section id="contact" className="py-16 md:py-24">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl mb-4">{t('contact.title')}</h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
+        <div className="max-w-2xl mb-12">
+          <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+            {t('contact.badge')}
+          </p>
+          <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white mb-3">
+            {t('contact.title')}
+          </h2>
+          <p className="text-base text-zinc-600 dark:text-zinc-400">
             {t('contact.subtitle')}
           </p>
         </div>
 
-        <div className="grid lg:grid-cols-3 gap-8 max-w-6xl mx-auto">
-          <div className="lg:col-span-2">
-            <Card className="bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800">
-              <CardContent className="p-6">
-                <form onSubmit={handleSubmit} className="space-y-6">
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="name" className="block mb-2">
-                        {t('contact.form.name')} *
-                      </label>
-                      <Input
-                        id="name"
-                        name="name"
-                        value={formData.name}
-                        onChange={handleChange}
-                        required
-                        placeholder={t('contact.form.name')}
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="email" className="block mb-2">
-                        {t('contact.form.email')} *
-                      </label>
-                      <Input
-                        id="email"
-                        name="email"
-                        type="email"
-                        value={formData.email}
-                        onChange={handleChange}
-                        required
-                        placeholder="your.email@example.com"
-                      />
-                    </div>
-                  </div>
+        <div className="grid lg:grid-cols-12 gap-10 items-start">
+          {/* Left 5 cols: Direct Contact Table */}
+          <div className="lg:col-span-5 space-y-6">
+            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#111114]/85 backdrop-blur-xs divide-y divide-zinc-200 dark:divide-zinc-800">
+              {/* Availability */}
+              <div className="p-4 flex items-center gap-2.5 text-sm text-zinc-700 dark:text-zinc-300">
+                <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
+                <span>{t('contact.availableNow')}</span>
+              </div>
 
-                  <div className="grid md:grid-cols-2 gap-4">
-                    <div>
-                      <label htmlFor="phone" className="block mb-2">
-                        {t('contact.form.phone')} *
-                      </label>
-                      <Input
-                        id="phone"
-                        name="phone"
-                        type="tel"
-                        value={formData.phone}
-                        onChange={handleChange}
-                        required
-                        placeholder="+998 99 582 47 87"
-                      />
-                    </div>
-                    <div>
-                      <label htmlFor="telegram" className="block mb-2">
-                        {t('contact.form.telegram')}
-                      </label>
-                      <Input
-                        id="telegram"
-                        name="telegram"
-                        value={formData.telegram}
-                        onChange={handleChange}
-                        placeholder="@username"
-                      />
-                    </div>
+              {/* Email */}
+              <div className="p-4 flex items-center justify-between gap-3">
+                <div className="min-w-0">
+                  <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                    {t('contact.info.email')}
                   </div>
+                  <a
+                    href="mailto:pragramist0001@gmail.com"
+                    className="text-sm font-medium text-zinc-950 dark:text-white hover:underline truncate block"
+                  >
+                    pragramist0001@gmail.com
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('pragramist0001@gmail.com', 'email')}
+                  className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-zinc-950 dark:hover:text-white cursor-pointer shrink-0"
+                  title={t('contact.copyAction')}
+                >
+                  {copiedField === 'email' ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                </button>
+              </div>
 
-                  <div>
-                    <label htmlFor="message" className="block mb-2">
-                      {t('contact.form.message')} *
-                    </label>
-                    <Textarea
-                      id="message"
-                      name="message"
-                      value={formData.message}
-                      onChange={handleChange}
-                      required
-                      placeholder={t('contact.form.message')}
-                      rows={6}
-                    />
+              {/* Phone */}
+              <div className="p-4 flex items-center justify-between gap-3">
+                <div>
+                  <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                    {t('contact.info.phone')}
                   </div>
-                  <Button type="submit" size="lg" className="w-full" disabled={isSubmitting}>
-                    {isSubmitting ? (
-                      <Loader variant="inline" />
-                    ) : (
-                      <>
-                        <Send size={20} className="mr-2" />
-                        {t('contact.form.send')}
-                      </>
-                    )}
-                  </Button>
-                </form>
-              </CardContent>
-            </Card>
+                  <a
+                    href="tel:+998995824787"
+                    className="text-sm font-medium text-zinc-950 dark:text-white hover:underline block"
+                  >
+                    +998 99 582 47 87
+                  </a>
+                </div>
+                <button
+                  type="button"
+                  onClick={() => handleCopy('+998995824787', 'phone')}
+                  className="p-2 rounded-lg border border-zinc-200 dark:border-zinc-800 text-zinc-500 hover:text-zinc-950 dark:hover:text-white cursor-pointer shrink-0"
+                  title={t('contact.copyAction')}
+                >
+                  {copiedField === 'phone' ? <Check size={14} className="text-emerald-500" /> : <Copy size={14} />}
+                </button>
+              </div>
+
+              {/* Telegram */}
+              <a
+                href="https://t.me/w_CoDe_w"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="p-4 flex items-center justify-between gap-3 hover:bg-zinc-50 dark:hover:bg-zinc-900/50 transition-colors"
+              >
+                <div>
+                  <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                    {t('contact.info.telegram')}
+                  </div>
+                  <div className="text-sm font-medium text-zinc-950 dark:text-white">
+                    @w_CoDe_w
+                  </div>
+                </div>
+                <ArrowUpRight size={15} className="text-zinc-400" />
+              </a>
+
+              {/* Location */}
+              <div className="p-4">
+                <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400">
+                  {t('contact.info.location')}
+                </div>
+                <div className="text-sm font-medium text-zinc-950 dark:text-white">
+                  Termiz, Surxandaryo, O&apos;zbekiston
+                </div>
+              </div>
+            </div>
+
+            {/* Download CV Row */}
+            <a
+              href="/cv.pdf"
+              download
+              className="flex items-center justify-between p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
+            >
+              <div>
+                <div className="font-display font-semibold text-sm text-zinc-950 dark:text-white">
+                  {t('contact.downloadCVTitle')}
+                </div>
+                <div className="text-xs text-zinc-500 dark:text-zinc-400">
+                  {t('contact.downloadCVDesc')}
+                </div>
+              </div>
+              <span className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 text-xs font-medium shrink-0">
+                <ArrowDownToLine size={13} />
+                PDF
+              </span>
+            </a>
           </div>
 
-          <div className="space-y-6">
-            <Card className="hover:shadow-lg transition-shadow bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800">
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-blue-100 dark:bg-blue-900/30 rounded-lg">
-                    <Mail className="text-blue-600 dark:text-blue-400" size={24} />
-                  </div>
-                  <div>
-                    <h4 className="mb-1">{t('contact.info.email')}</h4>
-                    <a href="mailto:pragramist0001@gmail.com" className="text-gray-600 dark:text-gray-400 hover:text-blue-600 dark:hover:text-blue-400">
-                      pragramist0001@gmail.com
-                    </a>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
+          {/* Right 7 cols: Direct Message Form */}
+          <div className="lg:col-span-7 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#111114]/85 backdrop-blur-xs p-6 sm:p-8">
+            <div className="mb-6">
+              <h3 className="font-display text-xl font-semibold text-zinc-950 dark:text-white">
+                {t('contact.directTitle')}
+              </h3>
+              <p className="text-sm text-zinc-500 dark:text-zinc-400 mt-1">
+                {t('contact.directSubtitle')}
+              </p>
+            </div>
 
-            <Card className="hover:shadow-lg transition-shadow bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800">
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-green-100 dark:bg-green-900/30 rounded-lg">
-                    <Phone className="text-green-600 dark:text-green-400" size={24} />
-                  </div>
-                  <div>
-                    <h4 className="mb-1">{t('contact.info.phone')}</h4>
-                    <a href="tel:+998995824787" className="text-gray-600 dark:text-gray-400 hover:text-green-600 dark:hover:text-green-400">
-                      +998 99 582 47 87
-                    </a>
-                  </div>
+            <form onSubmit={handleSubmit} className="space-y-4">
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="name" className="block text-xs font-medium mb-1.5 text-zinc-700 dark:text-zinc-300">
+                    {t('contact.form.name')} *
+                  </label>
+                  <Input
+                    id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleChange}
+                    required
+                    placeholder={t('contact.form.name')}
+                    className="h-10 rounded-lg bg-zinc-50/70 dark:bg-zinc-950/60 border-zinc-200 dark:border-zinc-800"
+                  />
                 </div>
-              </CardContent>
-            </Card>
+                <div>
+                  <label htmlFor="email" className="block text-xs font-medium mb-1.5 text-zinc-700 dark:text-zinc-300">
+                    {t('contact.form.email')} *
+                  </label>
+                  <Input
+                    id="email"
+                    name="email"
+                    type="email"
+                    value={formData.email}
+                    onChange={handleChange}
+                    required
+                    placeholder="name@example.com"
+                    className="h-10 rounded-lg bg-zinc-50/70 dark:bg-zinc-950/60 border-zinc-200 dark:border-zinc-800"
+                  />
+                </div>
+              </div>
 
-            <Card className="hover:shadow-lg transition-shadow bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800">
-              <CardContent className="p-6">
-                <div className="flex items-start gap-4">
-                  <div className="p-3 bg-purple-100 dark:bg-purple-900/30 rounded-lg">
-                    <MapPin className="text-purple-600 dark:text-purple-400" size={24} />
-                  </div>
-                  <div>
-                    <h4 className="mb-1">{t('contact.info.location')}</h4>
-                    <p className="text-gray-600 dark:text-gray-400">
-                      Termiz, Surxandaryo<br />
-                      O'zbekiston
-                    </p>
-                  </div>
+              <div className="grid sm:grid-cols-2 gap-4">
+                <div>
+                  <label htmlFor="phone" className="block text-xs font-medium mb-1.5 text-zinc-700 dark:text-zinc-300">
+                    {t('contact.form.phone')} *
+                  </label>
+                  <Input
+                    id="phone"
+                    name="phone"
+                    type="tel"
+                    value={formData.phone}
+                    onChange={handleChange}
+                    required
+                    placeholder="+998 99 582 47 87"
+                    className="h-10 rounded-lg bg-zinc-50/70 dark:bg-zinc-950/60 border-zinc-200 dark:border-zinc-800"
+                  />
                 </div>
-              </CardContent>
-            </Card>
+                <div>
+                  <label htmlFor="telegram" className="block text-xs font-medium mb-1.5 text-zinc-700 dark:text-zinc-300">
+                    {t('contact.form.telegram')}
+                  </label>
+                  <Input
+                    id="telegram"
+                    name="telegram"
+                    value={formData.telegram}
+                    onChange={handleChange}
+                    placeholder="@username"
+                    className="h-10 rounded-lg bg-zinc-50/70 dark:bg-zinc-950/60 border-zinc-200 dark:border-zinc-800"
+                  />
+                </div>
+              </div>
+
+              <div>
+                <label htmlFor="message" className="block text-xs font-medium mb-1.5 text-zinc-700 dark:text-zinc-300">
+                  {t('contact.form.message')} *
+                </label>
+                <Textarea
+                  id="message"
+                  name="message"
+                  value={formData.message}
+                  onChange={handleChange}
+                  required
+                  placeholder={t('contact.form.messagePlaceholder')}
+                  rows={5}
+                  className="rounded-lg bg-zinc-50/70 dark:bg-zinc-950/60 border-zinc-200 dark:border-zinc-800 resize-none"
+                />
+              </div>
+
+              <button
+                type="submit"
+                disabled={isSubmitting}
+                className="w-full h-11 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 text-sm font-medium hover:opacity-90 transition-opacity disabled:opacity-60 inline-flex items-center justify-center gap-2 cursor-pointer"
+              >
+                {isSubmitting ? (
+                  <>
+                    <Loader variant="inline" />
+                    <span>{t('contact.form.sending')}</span>
+                  </>
+                ) : (
+                  <>
+                    <Send size={15} strokeWidth={1.75} />
+                    <span>{t('contact.form.send')}</span>
+                  </>
+                )}
+              </button>
+            </form>
           </div>
         </div>
       </div>

@@ -3,112 +3,61 @@ import { ThemeProvider } from 'next-themes';
 import { LanguageProvider } from './context/LanguageContext';
 import { Header } from './components/Header';
 import { Home } from './components/Home';
-import { BlogList } from './components/BlogList';
-import { BlogPost } from './components/BlogPost';
-import { Projects } from './components/Projects';
-import { About } from './components/About';
-import { Contact } from './components/Contact';
 import { Footer } from './components/Footer';
 import { Toaster } from './components/ui/sonner';
-import { Loader } from './components/ui/loader';
-import { CursorFollower } from './components/ui/CursorFollower';
-import { ParallaxBackground } from './components/ui/ParallaxBackground';
-import AOS from 'aos';
-import 'aos/dist/aos.css';
+import { ConstellationBackground } from './components/ui/ConstellationBackground';
 
-type View = 'home' | 'blog' | 'blogPost' | 'projects' | 'about' | 'contact';
+const SECTION_IDS = ['home', 'about', 'skills', 'experience', 'projects', 'blog', 'contact'];
 
 export default function App() {
-  const [isLoading, setIsLoading] = useState(false);
-  const [currentView, setCurrentView] = useState<View>(() => {
-    const savedView = localStorage.getItem('currentView');
-    return (savedView as View) || 'home';
-  });
-  const [selectedPostId, setSelectedPostId] = useState<string | null>(() => {
-    return localStorage.getItem('selectedPostId');
-  });
+  const [activeSection, setActiveSection] = useState<string>('home');
 
   useEffect(() => {
-    AOS.init({
-      duration: 1000,
-      once: true,
-      easing: 'ease-out-cubic',
-    });
+    const handleScroll = () => {
+      const scrollPos = window.scrollY + 120;
+      for (let i = SECTION_IDS.length - 1; i >= 0; i--) {
+        const id = SECTION_IDS[i];
+        const el = document.getElementById(id);
+        if (el && el.offsetTop <= scrollPos) {
+          setActiveSection(id);
+          break;
+        }
+      }
+    };
+
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    handleScroll();
+    return () => window.removeEventListener('scroll', handleScroll);
   }, []);
 
-  useEffect(() => {
-    localStorage.setItem('currentView', currentView);
-  }, [currentView]);
-
-  useEffect(() => {
-    if (selectedPostId) {
-      localStorage.setItem('selectedPostId', selectedPostId);
-    } else {
-      localStorage.removeItem('selectedPostId');
+  const handleNavigateSection = (sectionId: string) => {
+    setActiveSection(sectionId);
+    if (sectionId === 'home') {
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+      return;
     }
-  }, [selectedPostId]);
-
-  const handleNavigate = async (view: string) => {
-    setIsLoading(true);
-    // Simulate loading delay for smooth transition
-    await new Promise(resolve => setTimeout(resolve, 800));
-
-    setCurrentView(view as View);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setIsLoading(false);
-  };
-
-  const handleSelectPost = async (postId: string) => {
-    setIsLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 800));
-
-    setSelectedPostId(postId);
-    setCurrentView('blogPost');
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setIsLoading(false);
-  };
-
-  const handleBackToBlog = async () => {
-    setIsLoading(true);
-    await new Promise(resolve => setTimeout(resolve, 800));
-
-    setCurrentView('blog');
-    setSelectedPostId(null);
-    window.scrollTo({ top: 0, behavior: 'smooth' });
-    setIsLoading(false);
+    const el = document.getElementById(sectionId);
+    if (el) {
+      el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
   };
 
   return (
-    <ThemeProvider attribute="class" defaultTheme="system" enableSystem>
+    <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
       <LanguageProvider>
-        <div className="min-h-screen flex flex-col cursor-none relative font-sans transition-colors duration-300 dark:bg-gray-950 dark:text-gray-50 bg-white text-gray-900">
-          <ParallaxBackground />
-        <CursorFollower />
-        {isLoading && <Loader />}
-        <Header currentView={currentView} onNavigate={handleNavigate} />
+        <div className="min-h-screen flex flex-col relative font-sans bg-white text-zinc-950 dark:bg-[#0c0c0e] dark:text-zinc-100">
+          <ConstellationBackground />
 
-        <main className="flex-grow">
-          {currentView === 'home' && (
-            <Home onNavigate={handleNavigate} onSelectPost={handleSelectPost} />
-          )}
+          <Header activeSection={activeSection} onNavigateSection={handleNavigateSection} />
 
-          {currentView === 'blog' && (
-            <BlogList onSelectPost={handleSelectPost} />
-          )}
+          <main className="relative z-10 flex-grow">
+            <Home onNavigateSection={handleNavigateSection} />
+          </main>
 
-          {currentView === 'blogPost' && selectedPostId && (
-            <BlogPost postId={selectedPostId} onBack={handleBackToBlog} />
-          )}
-
-          {currentView === 'projects' && <Projects />}
-
-          {currentView === 'about' && <About />}
-
-          {currentView === 'contact' && <Contact />}
-        </main>
-
-        <Footer onNavigate={handleNavigate} />
-          <Toaster />
+          <div className="relative z-10">
+            <Footer onNavigateSection={handleNavigateSection} />
+          </div>
+          <Toaster position="bottom-right" />
         </div>
       </LanguageProvider>
     </ThemeProvider>

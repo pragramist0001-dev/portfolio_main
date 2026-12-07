@@ -13,6 +13,35 @@ export interface BlogPost {
 
 const blogPostsEn: BlogPost[] = [
   {
+    id: 'it-center-termiz',
+    title: 'Building the IT Center Surxondaryo Education Platform',
+    excerpt: 'How we designed and launched a modern platform for IT Center Termiz featuring offline/online course filtering, Study Jobs integration, and instant enrollment.',
+    content: `
+      <h2>Project Overview</h2>
+      <p><strong>IT Center Surxondaryo</strong> (<a href="https://itparktermiz.duckdns.org/" target="_blank" rel="noopener noreferrer">itparktermiz.duckdns.org</a>) was built to bring modern IT education in Termiz and across Uzbekistan into a fast, accessible web platform.</p>
+
+      <h2>Key Features Implemented</h2>
+      <ul>
+        <li><strong>Dual Education Formats:</strong> Clear presentation of both Offline classes in Termiz (with 24/7 coworking access) and Online live courses across Uzbekistan.</li>
+        <li><strong>Course Catalog &amp; Filtering:</strong> Interactive filtering across Full-Stack, Frontend React/Next.js, Backend Node.js, and Mobile Flutter tracks with pricing and duration details.</li>
+        <li><strong>Study Jobs &amp; Mentors:</strong> Dedicated sections connecting students with experienced mentors and career opportunities.</li>
+        <li><strong>Instant Course Enrollment:</strong> Streamlined registration flows and multi-language support for prospective students.</li>
+      </ul>
+
+      <h2>Technical Architecture</h2>
+      <p>The interface focuses on speed, clean visual hierarchy, responsive mobile ergonomics, and light/dark themes so students can browse courses and apply seamlessly from any device.</p>
+
+      <h2>Live Website</h2>
+      <p>Explore the live platform at <a href="https://itparktermiz.duckdns.org/" target="_blank" rel="noopener noreferrer">https://itparktermiz.duckdns.org/</a>.</p>
+    `,
+    author: "Azizbek Jo'rayev",
+    date: '2026-01-15',
+    readTime: '5 min read',
+    category: 'Case Study',
+    image: '/images/portfolio_itpark.png',
+    tags: ['React', 'TypeScript', 'EdTech', 'Case Study'],
+  },
+  {
     id: '1',
     title: 'Building Scalable React Applications with TypeScript',
     excerpt: 'Learn best practices for structuring large-scale React applications using TypeScript, including type safety, component patterns, and state management.',
@@ -229,6 +258,32 @@ const blogPostsEn: BlogPost[] = [
 
 const blogPostsRu: BlogPost[] = [
   {
+    id: 'it-center-termiz',
+    title: 'Создание образовательной платформы IT Center Сурхандарья',
+    excerpt: 'Как мы спроектировали и запустили современную платформу для IT Center Термез с каталогом офлайн/онлайн-курсов, разделом Study Jobs и онлайн-записью.',
+    content: `
+      <h2>Обзор проекта</h2>
+      <p><strong>IT Center Сурхандарья</strong> (<a href="https://itparktermiz.duckdns.org/" target="_blank" rel="noopener noreferrer">itparktermiz.duckdns.org</a>) создан для объединения современного IT-образования в Термезе и онлайн-обучения по всему Узбекистану на одной быстрой платформе.</p>
+
+      <h2>Реализованный функционал</h2>
+      <ul>
+        <li><strong>Два формата обучения:</strong> подробная информация об офлайн-занятиях в Термезе (с доступом к коворкингу 24/7) и онлайн-группах.</li>
+        <li><strong>Каталог и фильтрация курсов:</strong> удобный подбор программ по направлениям Full-Stack, Frontend React/Next.js, Backend Node.js и Mobile Flutter с указанием длительности и стоимости.</li>
+        <li><strong>Study Jobs и менторы:</strong> разделы для знакомства с преподавателями и карьерного развития выпускников.</li>
+        <li><strong>Онлайн-запись:</strong> быстрая форма заявки и переключение тем оформления для комфортной работы на любом устройстве.</li>
+      </ul>
+
+      <h2>Итог</h2>
+      <p>Платформа доступна в продакшне по адресу <a href="https://itparktermiz.duckdns.org/" target="_blank" rel="noopener noreferrer">https://itparktermiz.duckdns.org/</a>.</p>
+    `,
+    author: 'Азизбек Жураев',
+    date: '2026-01-15',
+    readTime: '5 мин',
+    category: 'Кейс',
+    image: '/images/portfolio_itpark.png',
+    tags: ['React', 'TypeScript', 'EdTech', 'Кейс'],
+  },
+  {
     id: '1',
     title: 'Создание масштабируемых React приложений с TypeScript',
     excerpt: 'Изучите лучшие практики структурирования крупных React приложений с использованием TypeScript, включая безопасность типов, паттерны компонентов и управление состоянием.',
@@ -443,6 +498,32 @@ const blogPostsRu: BlogPost[] = [
 ];
 
 const blogPostsUz: BlogPost[] = [
+  {
+    id: 'it-center-termiz',
+    title: "IT Center Surxondaryo ta'lim platformasini yaratish tajribasi",
+    excerpt: "Termizdagi IT Center markazi uchun offline va online kurslar katalogi, Study Jobs karyera bo'limi hamda tezkor ro'yxatdan o'tish tizimiga ega zamonaviy veb-platforma.",
+    content: `
+      <h2>Loyiha haqida</h2>
+      <p><strong>IT Center Surxondaryo</strong> (<a href="https://itparktermiz.duckdns.org/" target="_blank" rel="noopener noreferrer">itparktermiz.duckdns.org</a>) — Termiz shahridagi offline hamda O'zbekiston bo'ylab online IT ta'lim yo'nalishlarini yagona zamonaviy platformaga jamlash maqsadida ishlab chiqildi.</p>
+
+      <h2>Asosiy imkoniyatlar</h2>
+      <ul>
+        <li><strong>Ikki xil ta'lim formati:</strong> Termiz markazida 24/7 coworking va amaliy darslar (Offline) hamda masofaviy jonli guruhlar (Online) haqida to'liq ma'lumot.</li>
+        <li><strong>Kurslar katalogi va filtr:</strong> Full-Stack, Frontend React/Next.js, Backend Node.js va Mobile Flutter yo'nalishlarini format va sohaga ko'ra saralash imkoniyati.</li>
+        <li><strong>Study Jobs va Mentorlar:</strong> tajribali mentorlar jamoasi hamda bitiruvchilarni ish bilan bog'lovchi karyera bo'limi.</li>
+        <li><strong>Tezkor ro'yxatdan o'tish:</strong> foydalanuvchilar uchun qulay ariza qoldirish va yorug'/qorong'i rejimlar.</li>
+      </ul>
+
+      <h2>Jonli loyiha</h2>
+      <p>Platformaning ishlayotgan versiyasini <a href="https://itparktermiz.duckdns.org/" target="_blank" rel="noopener noreferrer">https://itparktermiz.duckdns.org/</a> manzilida ko'rishingiz mumkin.</p>
+    `,
+    author: "Azizbek Jo'rayev",
+    date: '2026-01-15',
+    readTime: '5 daqiqa',
+    category: 'Loyiha Tahlili',
+    image: '/images/portfolio_itpark.png',
+    tags: ['React', 'TypeScript', 'EdTech', 'Case Study'],
+  },
   {
     id: '1',
     title: 'TypeScript bilan Scalable React ilovalarini yaratish',

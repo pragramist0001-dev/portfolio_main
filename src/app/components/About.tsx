@@ -1,165 +1,145 @@
-import {
-  Layers2, Cpu, HardDrive, Container, TabletSmartphone, Braces,
-  User, MapPin, Languages, Calendar, CheckCircle2, GraduationCap,
-  GitCommitHorizontal, Clock, Globe, Briefcase, Database,
-  Package, Zap, Rocket, Coffee, Server, Moon
-} from 'lucide-react';
-import { Card, CardContent } from './ui/card';
+import { useState } from 'react';
+import { Copy, Check, ArrowDownToLine, ArrowUpRight, X } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { motion } from 'framer-motion';
+import { toast } from 'sonner';
 
-const skills = [
+const skillGroups = [
   {
-    category: 'Frontend Development',
-    icon: Layers2,
-    color: 'blue',
+    category: 'Frontend',
     technologies: ['React', 'TypeScript', 'Next.js', 'Tailwind CSS', 'Redux', 'Framer Motion'],
-    level: 92,
   },
   {
-    category: 'Backend Development',
-    icon: Cpu,
-    color: 'green',
+    category: 'Backend & API',
     technologies: ['Node.js', 'Express', 'Python', 'Django', 'REST APIs', 'GraphQL'],
-    level: 85,
   },
   {
     category: 'Database',
-    icon: HardDrive,
-    color: 'purple',
     technologies: ['PostgreSQL', 'MongoDB', 'Redis', 'Firebase', 'MySQL'],
-    level: 80,
   },
   {
-    category: 'DevOps & Docker',
-    icon: Container,
-    color: 'cyan',
+    category: 'DevOps & Infrastructure',
     technologies: ['Docker', 'Docker Compose', 'CI/CD', 'Git', 'Linux', 'Nginx'],
-    level: 75,
   },
   {
-    category: 'Mobile Development',
-    icon: TabletSmartphone,
-    color: 'orange',
+    category: 'Mobile',
     technologies: ['React Native', 'Flutter', 'Expo'],
-    level: 65,
   },
   {
-    category: 'Programming',
-    icon: Braces,
-    color: 'pink',
+    category: 'Languages',
     technologies: ['JavaScript', 'TypeScript', 'Python', 'Bash'],
-    level: 90,
   },
 ];
-
-const colorMap: Record<string, { bg: string; text: string; bar: string; lightBg: string }> = {
-  blue:   { bg: 'bg-blue-100 dark:bg-blue-900/40',   text: 'text-blue-600 dark:text-blue-400',   bar: 'bg-blue-500',   lightBg: 'bg-blue-50 dark:bg-blue-900/10'   },
-  green:  { bg: 'bg-green-100 dark:bg-green-900/40',  text: 'text-green-600 dark:text-green-400',  bar: 'bg-green-500',  lightBg: 'bg-green-50 dark:bg-green-900/10'  },
-  purple: { bg: 'bg-purple-100 dark:bg-purple-900/40', text: 'text-purple-600 dark:text-purple-400', bar: 'bg-purple-500', lightBg: 'bg-purple-50 dark:bg-purple-900/10' },
-  cyan:   { bg: 'bg-cyan-100 dark:bg-cyan-900/40',   text: 'text-cyan-600 dark:text-cyan-400',   bar: 'bg-cyan-500',   lightBg: 'bg-cyan-50 dark:bg-cyan-900/10'   },
-  orange: { bg: 'bg-orange-100 dark:bg-orange-900/40', text: 'text-orange-600 dark:text-orange-400', bar: 'bg-orange-500', lightBg: 'bg-orange-50 dark:bg-orange-900/10' },
-  pink:   { bg: 'bg-pink-100 dark:bg-pink-900/40',   text: 'text-pink-600 dark:text-pink-400',   bar: 'bg-pink-500',   lightBg: 'bg-pink-50 dark:bg-pink-900/10'   },
-};
 
 const experiences = {
   en: [
     {
       role: 'Full-stack Developer',
       company: 'Current Position',
-      period: '2024 - Present',
-      description: 'Building modern full-stack applications using React and Node.js. Developing responsive UIs, RESTful APIs, and integrating databases. Working with real clients on production-grade projects.',
+      period: '2024 — Present',
+      description:
+        'Building modern full-stack applications using React and Node.js. Developing responsive UIs, RESTful APIs, and integrating databases on production-grade client projects.',
     },
     {
-      role: 'Full Stack Developer',
-      company: 'Freelance & Startups',
-      period: '2021 - 2024',
-      description: 'Developing responsive web applications and user interfaces with React, Next.js, Node.js. Deploying applications using Docker containers and CI/CD pipelines. Collaborating with startup teams to build MVP products.',
-    },
-    {
-      role: 'DevOps Engineer (Self-study & Projects)',
+      role: 'DevOps Engineer (Practice & Projects)',
       company: 'Personal & Freelance Projects',
-      period: '2023 - Present',
-      description: 'Containerizing applications with Docker and Docker Compose. Setting up Nginx reverse proxies, configuring Linux servers, and implementing CI/CD workflows for automated deployments.',
+      period: '2023 — Present',
+      description:
+        'Containerizing applications with Docker and Docker Compose. Configuring Nginx reverse proxies, Linux servers, and CI/CD deployment workflows.',
     },
     {
       role: 'Python Backend Instructor',
       company: 'Education Center',
       period: '2023',
-      description: 'Taught backend development fundamentals using Python. Mentored students in building server-side applications and databases.',
+      description:
+        'Taught backend development fundamentals using Python. Mentored students in building server-side applications and relational databases.',
     },
     {
-      role: 'Bachelor\'s Degree (4th Year, Distance)',
+      role: 'Full Stack Developer',
+      company: 'Freelance & Startups',
+      period: '2021 — 2024',
+      description:
+        'Developed responsive web applications with React, Next.js, and Node.js. Collaborated with startup teams to ship MVP products.',
+    },
+    {
+      role: "Bachelor's Degree (4th Year, Distance)",
       company: 'University of Economics and Service',
       period: 'Present',
-      description: 'Majoring in Information Systems and Technologies. Expanding theoretical knowledge in computer science and software engineering.',
-      isEducation: true,
+      description:
+        'Majoring in Information Systems and Technologies. Deepening theoretical foundations in computer science and software engineering.',
     },
   ],
   ru: [
     {
       role: 'Full-stack Разработчик',
-      company: 'Текущая должность',
-      period: '2024 - Наст. время',
-      description: 'Разработка современных full-stack приложений на React и Node.js. Создание адаптивных UI, REST API и интеграция баз данных для реальных проектов.',
+      company: 'Текущая позиция',
+      period: '2024 — Наст. время',
+      description:
+        'Разработка full-stack приложений на React и Node.js. Создание адаптивных интерфейсов, REST API и интеграция баз данных для реальных клиентов.',
+    },
+    {
+      role: 'DevOps Инженер (Проекты)',
+      company: 'Личные и Фриланс проекты',
+      period: '2023 — Наст. время',
+      description:
+        'Контейнеризация приложений с Docker и Docker Compose. Настройка Nginx, Linux-серверов и автоматизация CI/CD деплоя.',
+    },
+    {
+      role: 'Преподаватель Python Backend',
+      company: 'Учебный центр',
+      period: '2023',
+      description:
+        'Преподавание основ бэкенд-разработки на Python. Менторство студентов при создании серверных приложений.',
     },
     {
       role: 'Full Stack Разработчик',
       company: 'Фриланс и Стартапы',
-      period: '2021 - 2024',
-      description: 'Разработка адаптивных веб-приложений с React, Next.js, Node.js. Развёртывание с помощью Docker-контейнеров и CI/CD пайплайнов.',
+      period: '2021 — 2024',
+      description:
+        'Разработка веб-приложений на React, Next.js и Node.js. Запуск MVP-продуктов в сотрудничестве со стартапами.',
     },
     {
-      role: 'DevOps Инженер (Самообучение и проекты)',
-      company: 'Личные и Фриланс проекты',
-      period: '2023 - Наст. время',
-      description: 'Контейнеризация приложений с Docker и Docker Compose. Настройка Nginx, конфигурация Linux-серверов и внедрение CI/CD.',
-    },
-    {
-      role: 'Преподаватель Python Backend',
-      company: 'Учебный Центр',
-      period: '2023',
-      description: 'Преподавание основ бэкенд-разработки на Python. Менторство студентов в создании серверных приложений.',
-    },
-    {
-      role: 'Студент бакалавриата (4 курс, Заочно)',
+      role: 'Бакалавриат (4 курс, Заочно)',
       company: 'Университет Экономики и Сервиса',
       period: 'Наст. время',
-      description: 'Направление: Информационные системы и технологии. Углубление теоретических знаний в области компьютерных наук и разработки ПО.',
-      isEducation: true,
+      description:
+        'Направление: Информационные системы и технологии. Углубление знаний в области компьютерных наук и программной инженерии.',
     },
   ],
   uz: [
     {
       role: 'Full-stack Dasturchi',
-      company: 'Joriy Lavozim',
-      period: '2024 - Hozirgacha',
-      description: 'React va Node.js yordamida zamonaviy full-stack ilovalar yaratish. Moslashuvchan UI, REST API va ma\'lumotlar bazasini integratsiya qilish. Haqiqiy mijozlar bilan production darajasidagi loyihalarda ishlash.',
+      company: 'Joriy lavozim',
+      period: '2024 — Hozirgacha',
+      description:
+        "React va Node.js yordamida zamonaviy full-stack ilovalar yaratish. Moslashuvchan UI, REST API va ma'lumotlar bazalarini production loyihalarga integratsiya qilish.",
+    },
+    {
+      role: 'DevOps Muhandis (Amaliyot va loyihalar)',
+      company: 'Shaxsiy va Frilans loyihalar',
+      period: '2023 — Hozirgacha',
+      description:
+        "Docker va Docker Compose bilan konteynerizatsiya, Nginx reverse proxy, Linux server konfiguratsiyasi va CI/CD jarayonlarini sozlash.",
+    },
+    {
+      role: "Python Backend O'qituvchisi",
+      company: "O'quv markazi",
+      period: '2023',
+      description:
+        "Python yordamida backend dasturlash asoslarini o'rgatish va talabalarga server ilovalarini qurishda mentorlik qilish.",
     },
     {
       role: 'Full Stack Dasturchi',
       company: 'Frilans va Startaplar',
-      period: '2021 - 2024',
-      description: 'React, Next.js, Node.js bilan moslashuvchan veb-ilovalar yaratish. Docker konteynerlar va CI/CD pipeline yordamida ilovalarni deploy qilish.',
-    },
-    {
-      role: 'DevOps Muhandis (O\'z-o\'zini o\'qitish va loyihalar)',
-      company: 'Shaxsiy va Frilans loyihalar',
-      period: '2023 - Hozirgacha',
-      description: 'Docker va Docker Compose yordamida ilovalarni konteynerizatsiya qilish. Nginx, Linux server konfiguratsiyasi va CI/CD workflow\'larini sozlash.',
-    },
-    {
-      role: 'Python Backend O\'qituvchisi',
-      company: 'O\'quv Markazi',
-      period: '2023',
-      description: 'Python yordamida backend dasturlash asoslarini o\'rgatish. Talabalarga mentorlik qilish.',
+      period: '2021 — 2024',
+      description:
+        "React, Next.js va Node.js asosida moslashuvchan veb-ilovalar ishlab chiqish hamda startap jamoalari bilan MVP mahsulotlar chiqarish.",
     },
     {
       role: 'Bakalavr (4-kurs, Sirtqi)',
       company: 'Iqtisodiyot va Servis Universiteti',
       period: 'Hozirgacha',
-      description: 'Axborot tizimlari va texnologiyalari yo\'nalishida tahsil olmoqdaman. Kompyuter ilmlari va dasturiy injiniring bo\'yicha nazariy bilimlarni mustahkamlash.',
-      isEducation: true,
+      description:
+        "Axborot tizimlari va texnologiyalari yo'nalishi. Kompyuter ilmlari va dasturiy injiniring bo'yicha nazariy bilimlarni mustahkamlash.",
     },
   ],
 };
@@ -169,367 +149,487 @@ const certificates = {
     {
       title: 'Python Backend Programming',
       issuer: 'BEPO IT Academy',
-      description: 'Mastered Python programming language fundamentals, OOP concepts, and backend development principles. Built scalable server-side applications.',
+      description: 'Python fundamentals, OOP concepts, and scalable backend development principles.',
       image: '/images/certifikat_1.jpg',
     },
     {
       title: 'Frontend React Course',
       issuer: 'MohirDev Academy',
-      description: 'Specialized training in modern Frontend development with React.js. Learned state management, component lifecycle, and building interactive UIs.',
+      description: 'Modern frontend engineering with React.js, state management, and interactive UI.',
       image: '/images/certifikat_3.jpg',
-    },
-    {
-      title: 'Computer Operations',
-      issuer: 'Romay Company',
-      description: 'Worked as a Computer Operator at Romay Company. Gained experience in office software, document management, and technical troubleshooting.',
-      image: '/images/certifikat_2.jpg',
-    },
-    {
-      title: 'Front-end & Freelance',
-      issuer: 'WebForte Academy',
-      description: 'Completed Front-end development course and learned Freelance strategies at WebForte Academy.',
-      image: '/images/certifikat_4.jpg',
     },
     {
       title: 'Docker Masterclass',
       issuer: 'MohirDev Academy',
-      description: 'Successfully completed the comprehensive Docker course on the MohirDev platform (2026).',
+      description: 'Comprehensive Docker containerization and deployment course (2026).',
       image: '/images/certifikat_5.jpg',
+    },
+    {
+      title: 'Front-end & Freelance',
+      issuer: 'WebForte Academy',
+      description: 'Front-end engineering fundamentals and practical freelance workflow strategies.',
+      image: '/images/certifikat_4.jpg',
+    },
+    {
+      title: 'Computer Operations',
+      issuer: 'Romay Company',
+      description: 'Office systems, document workflows, and technical troubleshooting.',
+      image: '/images/certifikat_2.jpg',
     },
   ],
   ru: [
     {
       title: 'Python Backend Программирование',
       issuer: 'BEPO IT Academy',
-      description: 'Освоил основы языка Python, принципы ООП и бэкенд-разработки. Создание масштабируемых серверных приложений.',
+      description: 'Основы Python, принципы ООП и архитектура масштабируемых серверных приложений.',
       image: '/images/certifikat_1.jpg',
     },
     {
       title: 'Frontend React Курс',
       issuer: 'MohirDev Academy',
-      description: 'Специализированное обучение современной Frontend-разработке на React.js.',
+      description: 'Современная frontend-разработка на React.js, управление состоянием и UI.',
       image: '/images/certifikat_3.jpg',
-    },
-    {
-      title: 'Компьютерная Грамотность',
-      issuer: 'Romay Company',
-      description: 'Работал оператором ПК в компании Romay. Получил опыт работы с офисными программами.',
-      image: '/images/certifikat_2.jpg',
-    },
-    {
-      title: 'Front-end и Фриланс',
-      issuer: 'WebForte Academy',
-      description: 'Окончил курс Front-end разработки и изучил стратегии фриланса в академии WebForte.',
-      image: '/images/certifikat_4.jpg',
     },
     {
       title: 'Docker Masterclass',
       issuer: 'MohirDev Academy',
-      description: 'Успешно завершил подробный курс по Docker на платформе MohirDev (2026).',
+      description: 'Подробный практический курс по контейнеризации Docker (2026).',
       image: '/images/certifikat_5.jpg',
+    },
+    {
+      title: 'Front-end и Фриланс',
+      issuer: 'WebForte Academy',
+      description: 'Разработка интерфейсов и практические стратегии работы на фрилансе.',
+      image: '/images/certifikat_4.jpg',
+    },
+    {
+      title: 'Компьютерная Грамотность',
+      issuer: 'Romay Company',
+      description: 'Опыт работы оператором ПК, документооборот и техническая поддержка.',
+      image: '/images/certifikat_2.jpg',
     },
   ],
   uz: [
     {
       title: 'Python Backend Dasturlash',
       issuer: 'BEPO IT Academy',
-      description: 'Python dasturlash tili asoslari, OOP tushunchalari va backend dasturlash tamoyillarini o\'zlashtirdim.',
+      description: "Python asoslari, OOP tamoyillari va server ilovalarini yaratish bo'yicha kurs.",
       image: '/images/certifikat_1.jpg',
     },
     {
       title: 'Frontend React Kursi',
       issuer: 'MohirDev Academy',
-      description: 'React.js yordamida zamonaviy Frontend dasturlash bo\'yicha maxsus o\'quv kursi.',
+      description: "React.js yordamida zamonaviy frontend dasturlash va UI arxitekturasi.",
       image: '/images/certifikat_3.jpg',
-    },
-    {
-      title: 'Kompyuter Savodxonligi',
-      issuer: 'Romay Company',
-      description: 'Romay kompaniyasida kompyuter operatori sifatida faoliyat yuritdim.',
-      image: '/images/certifikat_2.jpg',
-    },
-    {
-      title: 'Front-end va Frilans',
-      issuer: 'WebForte Academy',
-      description: 'WebForte akademiyasida Front-end dasturlash kursini tamomladim va frilans strategiyalarini o\'rgandim.',
-      image: '/images/certifikat_4.jpg',
     },
     {
       title: 'Docker haqida batafsil',
       issuer: 'MohirDev Academy',
-      description: 'MohirDev platformasida qisqa "Docker haqida batafsil" kursini muvaffaqiyatli tugatdim (2026).',
+      description: "MohirDev platformasida Docker konteynerizatsiyasi bo'yicha kurs (2026).",
       image: '/images/certifikat_5.jpg',
+    },
+    {
+      title: 'Front-end va Frilans',
+      issuer: 'WebForte Academy',
+      description: "WebForte akademiyasida Front-end dasturlash va frilans amaliyoti kursi.",
+      image: '/images/certifikat_4.jpg',
+    },
+    {
+      title: 'Kompyuter Savodxonligi',
+      issuer: 'Romay Company',
+      description: "Kompyuter operatori sifatida ofis tizimlari va hujjatlar bilan ishlash tajribasi.",
+      image: '/images/certifikat_2.jpg',
     },
   ],
 };
 
-const timelineIcons = [Rocket, Globe, Briefcase, Database, Package, Zap];
-
 const timelineItems = {
   en: [
-    { year: '2019', title: 'Started Coding', desc: 'Began learning programming with Python and basic web technologies.' },
-    { year: '2020', title: 'First Web Projects', desc: 'Built first HTML/CSS/JS websites and learned React fundamentals.' },
-    { year: '2021', title: 'Freelance Start', desc: 'Started taking freelance projects and building real-world applications.' },
-    { year: '2022', title: 'Backend & Databases', desc: 'Mastered Node.js, Python backend, PostgreSQL, MongoDB and REST APIs.' },
-    { year: '2023', title: 'Instructor & DevOps', desc: 'Taught Python at education center. Learned Docker & DevOps practices.' },
-    { year: '2024', title: 'Full Stack Expert', desc: 'Working on complex full-stack projects with modern architecture and cloud tools.' },
+    { year: '2019', title: 'Started Coding', desc: 'Began with Python and foundational web technologies.' },
+    { year: '2020', title: 'First Web Projects', desc: 'Built HTML/CSS/JS websites and learned React.' },
+    { year: '2021', title: 'Freelance Start', desc: 'Started delivering real client and startup projects.' },
+    { year: '2022', title: 'Backend & Databases', desc: 'Mastered Node.js, Python backend, PostgreSQL, and MongoDB.' },
+    { year: '2023', title: 'Instructor & DevOps', desc: 'Taught Python at an education center and adopted Docker.' },
+    { year: '2024+', title: 'Full Stack Engineer', desc: 'Building production-scale full-stack and cloud systems.' },
   ],
   ru: [
-    { year: '2019', title: 'Начало пути', desc: 'Начал изучать программирование с Python и базовых веб-технологий.' },
-    { year: '2020', title: 'Первые проекты', desc: 'Создал первые HTML/CSS/JS сайты и изучил основы React.' },
-    { year: '2021', title: 'Начало фриланса', desc: 'Начал брать фриланс-проекты и создавать реальные приложения.' },
-    { year: '2022', title: 'Backend и Базы данных', desc: 'Освоил Node.js, Python backend, PostgreSQL, MongoDB и REST API.' },
-    { year: '2023', title: 'Преподаватель и DevOps', desc: 'Преподавал Python. Изучил Docker и DevOps практики.' },
-    { year: '2024', title: 'Full Stack эксперт', desc: 'Работаю над сложными full-stack проектами с современной архитектурой.' },
+    { year: '2019', title: 'Начало пути', desc: 'Изучил основы Python и базовых веб-технологий.' },
+    { year: '2020', title: 'Первые проекты', desc: 'Создал первые сайты и освоил основы React.' },
+    { year: '2021', title: 'Начало фриланса', desc: 'Начал выполнять реальные коммерческие заказы.' },
+    { year: '2022', title: 'Backend и Базы данных', desc: 'Освоил Node.js, Python backend, PostgreSQL и MongoDB.' },
+    { year: '2023', title: 'Преподаватель и DevOps', desc: 'Преподавал Python и начал применять Docker в проектах.' },
+    { year: '2024+', title: 'Full Stack Инженер', desc: 'Работаю над продакшн-проектами с современной архитектурой.' },
   ],
   uz: [
-    { year: '2019', title: 'Kodlash Boshlandi', desc: 'Python va asosiy veb texnologiyalari bilan dasturlashni boshladim.' },
-    { year: '2020', title: 'Birinchi Loyihalar', desc: 'Birinchi HTML/CSS/JS saytlarni yaratdim va React asoslarini o\'rgandim.' },
-    { year: '2021', title: 'Frilans Boshlandi', desc: 'Frilans loyihalarga kirishib, haqiqiy ilovalar yaratishni boshladim.' },
-    { year: '2022', title: 'Backend va Ma\'lumotlar Bazasi', desc: 'Node.js, Python, PostgreSQL, MongoDB va REST API\'larni o\'zlashtirdim.' },
-    { year: '2023', title: 'O\'qituvchi va DevOps', desc: 'Python\'ni o\'qitdim. Docker va DevOps amaliyotlarini o\'rgandim.' },
-    { year: '2024', title: 'Full Stack Mutaxassis', desc: 'Zamonaviy arxitektura va cloud vositalar bilan murakkab loyihalarda ishlamoqdaman.' },
+    { year: '2019', title: 'Kodlash boshlandi', desc: "Python va asosiy veb texnologiyalari bilan tanishdim." },
+    { year: '2020', title: 'Birinchi loyihalar', desc: "HTML/CSS/JS saytlar yaratdim va React'ni o'rgandim." },
+    { year: '2021', title: 'Frilans boshlandi', desc: "Mijozlar uchun real tijorat loyihalarini bajara boshladim." },
+    { year: '2022', title: "Backend va Ma'lumotlar bazasi", desc: "Node.js, Python, PostgreSQL va MongoDB'ni o'zlashtirdim." },
+    { year: '2023', title: "O'qituvchi va DevOps", desc: "Python'dan dars berdim hamda Docker va serverlarni o'rgandim." },
+    { year: '2024+', title: 'Full Stack Muhandis', desc: "Murakkab full-stack tizimlar va real mahsulotlar ustida ishlayapman." },
   ],
 };
 
-const funFactIcons = [GitCommitHorizontal, Clock, Globe, Coffee, Server, Moon];
-
 export function About() {
   const { t, language } = useLanguage();
-  const currentExperience = (experiences as any)[language] || experiences.en;
-  const currentCertificates = (certificates as any)[language] || certificates.en;
-  const currentTimeline = (timelineItems as any)[language] || timelineItems.en;
+  const [copiedEmail, setCopiedEmail] = useState(false);
+  const [expTab, setExpTab] = useState<'experience' | 'timeline'>('experience');
+  const [selectedCert, setSelectedCert] = useState<(typeof certificates.en)[0] | null>(null);
+
+  const currentExperience = experiences[language] || experiences.uz;
+  const currentCertificates = certificates[language] || certificates.uz;
+  const currentTimeline = timelineItems[language] || timelineItems.uz;
+
+  const handleCopyEmail = () => {
+    navigator.clipboard.writeText('pragramist0001@gmail.com');
+    setCopiedEmail(true);
+    toast.success(t('about.emailCopied'));
+    setTimeout(() => setCopiedEmail(false), 2000);
+  };
 
   return (
-    <section className="py-16">
-      <div className="container mx-auto px-4">
+    <div>
+      {/* ABOUT & PERSONAL INFO */}
+      <section id="about" className="py-16 md:py-20 border-b border-zinc-200 dark:border-zinc-800/80">
+        <div className="container mx-auto px-4">
+          <div className="grid lg:grid-cols-12 gap-12 items-start">
+            {/* Left: Bio */}
+            <div className="lg:col-span-7 space-y-6">
+              <div>
+                <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                  {t('about.badge')}
+                </p>
+                <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                  {t('about.title')}
+                </h2>
+              </div>
 
-        {/* Header */}
-        <div className="text-center mb-16">
-          <h2 className="text-4xl mb-4">{t('about.title')}</h2>
-          <p className="text-xl text-gray-600 dark:text-gray-300">{t('about.subtitle')}</p>
-        </div>
+              <div className="space-y-4 text-base text-zinc-600 dark:text-zinc-400 leading-relaxed">
+                <p>{t('about.intro1')}</p>
+                <p>{t('about.intro2')}</p>
+                <p>{t('about.intro3')}</p>
+              </div>
 
-        {/* Personal Info + Intro */}
-        <div className="grid md:grid-cols-2 gap-10 items-start mb-16">
-          <div className="space-y-6">
-            <p className="text-lg leading-relaxed">{t('about.intro1')}</p>
-            <p className="text-lg leading-relaxed">{t('about.intro2')}</p>
-            <p className="text-lg leading-relaxed">{t('about.intro3')}</p>
+              {/* Concise Metrics Row */}
+              <div className="pt-4 grid grid-cols-3 gap-4 border-t border-zinc-200 dark:border-zinc-800">
+                <div>
+                  <div className="font-mono text-lg sm:text-xl font-semibold text-zinc-950 dark:text-white">
+                    500+
+                  </div>
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    {t('funFacts.commits')}
+                  </div>
+                </div>
+                <div>
+                  <div className="font-mono text-lg sm:text-xl font-semibold text-zinc-950 dark:text-white">
+                    5000+
+                  </div>
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    {t('funFacts.hours')}
+                  </div>
+                </div>
+                <div>
+                  <div className="font-mono text-lg sm:text-xl font-semibold text-zinc-950 dark:text-white">
+                    10+
+                  </div>
+                  <div className="text-xs text-zinc-500 dark:text-zinc-400 mt-0.5">
+                    {t('funFacts.docker')}
+                  </div>
+                </div>
+              </div>
+            </div>
 
-            {/* Personal Info Card */}
-            <Card className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 border-0">
-              <CardContent className="p-6 space-y-4">
-                <h4 className="text-xl font-semibold mb-4 flex items-center gap-2">
-                  <User size={20} className="text-blue-600" />
+            {/* Right: Clean Key-Value CV Sheet */}
+            <div className="lg:col-span-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#111114]/85 backdrop-blur-xs p-6">
+              <div className="flex items-center justify-between mb-5">
+                <h3 className="font-display font-semibold text-base text-zinc-950 dark:text-white">
                   {t('about.personalInfo')}
-                </h4>
-                <div className="grid grid-cols-1 gap-3 text-sm">
-                  <div className="flex items-center gap-3">
-                    <User size={16} className="text-blue-500 shrink-0" />
-                    <span className="font-medium">{t('about.name')}:</span>
-                    <span className="text-gray-600 dark:text-gray-300">{t('personalInfo.nameValue')}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <Calendar size={16} className="text-purple-500 shrink-0" />
-                    <span className="font-medium">{t('about.age')}:</span>
-                    <span className="text-gray-600 dark:text-gray-300">{t('personalInfo.ageValue')}</span>
-                  </div>
-                  <div className="flex items-center gap-3">
-                    <MapPin size={16} className="text-green-500 shrink-0" />
-                    <span className="font-medium">{t('about.location')}:</span>
-                    <span className="text-gray-600 dark:text-gray-300">{t('personalInfo.locationValue')}</span>
-                  </div>
-                  <div className="flex items-start gap-3">
-                    <Languages size={16} className="text-orange-500 shrink-0 mt-0.5" />
-                    <span className="font-medium">{t('about.languages')}:</span>
-                    <span className="text-gray-600 dark:text-gray-300">{t('personalInfo.languagesValue')}</span>
-                  </div>
-                </div>
-              </CardContent>
-            </Card>
-          </div>
-
-          {/* Right: image */}
-          <div className="relative">
-            <img
-              src="https://images.unsplash.com/photo-1521737852567-6949f3f9f2b5?crop=entropy&cs=tinysrgb&fit=max&fm=jpg&ixid=M3w3Nzg4Nzd8MHwxfHNlYXJjaHwxfHxzb2Z0d2FyZSUyMGRldmVsb3BtZW50JTIwdGVhbXxlbnwxfHx8fDE3NjY4MjI1ODN8MA&ixlib=rb-4.1.0&q=80&w=1080"
-              alt="Developer team"
-              className="rounded-2xl shadow-xl w-full"
-            />
-          </div>
-        </div>
-
-        {/* Skills with Progress Bars */}
-        <div className="mb-16">
-          <h3 className="text-3xl text-center mb-8">{t('about.skills')}</h3>
-          <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
-            {skills.map((skill, index) => {
-              const Icon = skill.icon;
-              const colors = colorMap[skill.color];
-              return (
-                <motion.div
-                  key={skill.category}
-                  initial={{ opacity: 0, y: 20 }}
-                  whileInView={{ opacity: 1, y: 0 }}
-                  transition={{ duration: 0.5, delay: index * 0.1 }}
-                  whileHover={{ scale: 1.03, y: -4 }}
-                  viewport={{ once: true }}
+                </h3>
+                <a
+                  href="/cv.pdf"
+                  download
+                  className="inline-flex items-center gap-1.5 text-xs font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
                 >
-                  <Card className={`hover:shadow-lg transition-shadow h-full border-0 ${colors.lightBg}`}>
-                    <CardContent className="p-6">
-                      <div className="flex items-center justify-between mb-3">
-                        <div className="flex items-center gap-3">
-                          <div className={`p-2 ${colors.bg} rounded-lg`}>
-                            <Icon className={colors.text} size={22} />
-                          </div>
-                          <h4 className="font-semibold text-base">{skill.category}</h4>
-                        </div>
-                        <span className={`text-sm font-bold ${colors.text}`}>{skill.level}%</span>
-                      </div>
-                      {/* Progress Bar */}
-                      <div className="w-full bg-white dark:bg-gray-800 rounded-full h-2 mb-4 overflow-hidden">
-                        <motion.div
-                          className={`h-2 rounded-full ${colors.bar}`}
-                          initial={{ width: 0 }}
-                          whileInView={{ width: `${skill.level}%` }}
-                          transition={{ duration: 1, delay: index * 0.1 + 0.3, ease: 'easeOut' }}
-                          viewport={{ once: true }}
-                        />
-                      </div>
-                      <div className="flex flex-wrap gap-2">
-                        {skill.technologies.map((tech) => (
-                          <span key={tech} className="px-2 py-0.5 bg-white dark:bg-gray-800 rounded-full text-xs font-medium text-gray-600 dark:text-gray-300 shadow-sm">
-                            {tech}
-                          </span>
-                        ))}
-                      </div>
-                    </CardContent>
-                  </Card>
-                </motion.div>
-              );
-            })}
+                  <ArrowDownToLine size={13} strokeWidth={1.75} />
+                  <span>PDF</span>
+                </a>
+              </div>
+
+              <dl className="divide-y divide-zinc-200 dark:divide-zinc-800/80 text-sm">
+                <div className="py-3 flex justify-between gap-4">
+                  <dt className="text-zinc-500 dark:text-zinc-400 shrink-0">{t('about.name')}</dt>
+                  <dd className="font-medium text-zinc-900 dark:text-zinc-100 text-right">
+                    {t('personalInfo.nameValue')}
+                  </dd>
+                </div>
+                <div className="py-3 flex justify-between gap-4">
+                  <dt className="text-zinc-500 dark:text-zinc-400 shrink-0">{t('about.age')}</dt>
+                  <dd className="font-medium text-zinc-900 dark:text-zinc-100 text-right">
+                    {t('personalInfo.ageValue')}
+                  </dd>
+                </div>
+                <div className="py-3 flex justify-between gap-4">
+                  <dt className="text-zinc-500 dark:text-zinc-400 shrink-0">{t('about.location')}</dt>
+                  <dd className="font-medium text-zinc-900 dark:text-zinc-100 text-right">
+                    {t('personalInfo.locationValue')}
+                  </dd>
+                </div>
+                <div className="py-3 flex justify-between gap-4">
+                  <dt className="text-zinc-500 dark:text-zinc-400 shrink-0">{t('about.education')}</dt>
+                  <dd className="font-medium text-zinc-900 dark:text-zinc-100 text-right max-w-[62%]">
+                    {t('about.educationValue')}
+                  </dd>
+                </div>
+                <div className="py-3 flex justify-between gap-4">
+                  <dt className="text-zinc-500 dark:text-zinc-400 shrink-0">{t('about.languages')}</dt>
+                  <dd className="font-medium text-zinc-900 dark:text-zinc-100 text-right max-w-[65%]">
+                    {t('personalInfo.languagesValue')}
+                  </dd>
+                </div>
+                <div className="py-3 flex justify-between items-center gap-4">
+                  <dt className="text-zinc-500 dark:text-zinc-400 shrink-0">Email</dt>
+                  <dd>
+                    <button
+                      onClick={handleCopyEmail}
+                      className="inline-flex items-center gap-1.5 font-mono text-xs text-zinc-900 dark:text-zinc-100 hover:underline cursor-pointer"
+                    >
+                      <span>pragramist0001@gmail.com</span>
+                      {copiedEmail ? (
+                        <Check size={13} className="text-emerald-500" />
+                      ) : (
+                        <Copy size={13} className="text-zinc-400" />
+                      )}
+                    </button>
+                  </dd>
+                </div>
+              </dl>
+            </div>
           </div>
         </div>
+      </section>
 
-        {/* Timeline */}
-        <div className="mb-16">
-          <h3 className="text-3xl text-center mb-12">{t('timeline.title')}</h3>
-          <div className="relative max-w-3xl mx-auto">
-            {/* Center line */}
-            <div className="absolute left-1/2 top-0 bottom-0 w-0.5 bg-gradient-to-b from-blue-400 via-purple-400 to-pink-400 transform -translate-x-1/2" />
+      {/* TECHNICAL SKILLS */}
+      <section id="skills" className="py-16 md:py-20 border-b border-zinc-200 dark:border-zinc-800/80">
+        <div className="container mx-auto px-4">
+          <div className="max-w-2xl mb-12">
+            <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+              {t('about.skillsBadge')}
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white mb-2">
+              {t('about.skills')}
+            </h2>
+            <p className="text-base text-zinc-600 dark:text-zinc-400">
+              {t('about.skillsSubtitle')}
+            </p>
+          </div>
 
-            {currentTimeline.map((item: any, index: number) => {
-              const TimelineIcon = timelineIcons[index] || Zap;
-              return (
-                <motion.div
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
+            {skillGroups.map((group) => (
+              <div
+                key={group.category}
+                className="p-6 border-r border-b border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#0f0f12]/80 backdrop-blur-xs"
+              >
+                <h3 className="font-display font-semibold text-base text-zinc-950 dark:text-white mb-4">
+                  {group.category}
+                </h3>
+                <div className="flex flex-wrap gap-2">
+                  {group.technologies.map((tech) => (
+                    <span
+                      key={tech}
+                      className="px-2.5 py-1 rounded-md bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-xs font-mono text-zinc-700 dark:text-zinc-300"
+                    >
+                      {tech}
+                    </span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </section>
+
+      {/* EXPERIENCE, EDUCATION & TIMELINE */}
+      <section id="experience" className="py-16 md:py-20 border-b border-zinc-200 dark:border-zinc-800/80">
+        <div className="container mx-auto px-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-4 mb-12">
+            <div>
+              <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+                {t('about.experienceBadge')}
+              </p>
+              <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white">
+                {t('about.experience')}
+              </h2>
+            </div>
+
+            {/* Clean Tab Switcher */}
+            <div className="inline-flex p-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 self-start">
+              <button
+                onClick={() => setExpTab('experience')}
+                className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  expTab === 'experience'
+                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
+                    : 'text-zinc-600 dark:text-zinc-400'
+                }`}
+              >
+                {t('about.experience')}
+              </button>
+              <button
+                onClick={() => setExpTab('timeline')}
+                className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  expTab === 'timeline'
+                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
+                    : 'text-zinc-600 dark:text-zinc-400'
+                }`}
+              >
+                {t('about.timeline')}
+              </button>
+            </div>
+          </div>
+
+          {expTab === 'experience' ? (
+            <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
+              {currentExperience.map((exp, index) => (
+                <div
                   key={index}
-                  initial={{ opacity: 0, x: index % 2 === 0 ? -40 : 40 }}
-                  whileInView={{ opacity: 1, x: 0 }}
-                  transition={{ duration: 0.6, delay: index * 0.1 }}
-                  viewport={{ once: true }}
-                  className={`relative flex items-center mb-10 ${index % 2 === 0 ? 'flex-row' : 'flex-row-reverse'}`}
+                  className="py-6 grid md:grid-cols-12 gap-3 md:gap-8 items-start"
                 >
-                  <div className={`w-5/12 ${index % 2 === 0 ? 'pr-8 text-right' : 'pl-8 text-left'}`}>
-                    <Card className="hover:shadow-lg transition-shadow border-0 bg-white dark:bg-gray-900">
-                      <CardContent className="p-4">
-                        <div className={`flex items-center gap-2 mb-2 ${index % 2 === 0 ? 'justify-end' : 'justify-start'}`}>
-                          <div className="w-7 h-7 bg-gradient-to-br from-blue-100 to-purple-100 rounded-lg flex items-center justify-center">
-                            <TimelineIcon size={15} className="text-blue-600" />
-                          </div>
-                          <h4 className="font-bold text-base">{item.title}</h4>
-                        </div>
-                        <p className="text-gray-500 dark:text-gray-400 text-sm">{item.desc}</p>
-                      </CardContent>
-                    </Card>
+                  <div className="md:col-span-3 font-mono text-xs sm:text-sm text-zinc-500 dark:text-zinc-400 pt-1">
+                    {exp.period}
                   </div>
-
-                  {/* Center dot */}
-                  <div className="absolute left-1/2 transform -translate-x-1/2 w-10 h-10 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full flex items-center justify-center text-white text-xs font-bold shadow-lg z-10">
-                    {item.year.slice(2)}
-                  </div>
-
-                  <div className="w-5/12" />
-                </motion.div>
-              );
-            })}
-          </div>
-        </div>
-
-        {/* Experience */}
-        <div className="bg-gradient-to-br from-blue-50 to-purple-50 dark:from-blue-900/20 dark:to-purple-900/20 rounded-2xl p-8 md:p-12 mb-16">
-          <h3 className="text-3xl text-center mb-8">{t('about.experience')}</h3>
-          <div className="max-w-3xl mx-auto space-y-6">
-            {currentExperience.map((exp: any, index: number) => (
-              <motion.div
-                key={index}
-                initial={{ opacity: 0, y: 20 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.5, delay: index * 0.15 }}
-                viewport={{ once: true }}
-              >
-                <Card className="h-full border-0 shadow-sm hover:shadow-md transition-shadow bg-white dark:bg-gray-900 group">
-                  <CardContent className="p-6">
-                    <div className="flex justify-between items-start mb-3 flex-wrap gap-2">
-                      <div>
-                        <h4 className="text-lg font-bold flex items-center gap-2">
-                          {exp.isEducation ? (
-                            <GraduationCap size={18} className="text-purple-500" />
-                          ) : (
-                            <CheckCircle2 size={18} className="text-green-500" />
-                          )}
-                          {exp.role}
-                        </h4>
-                        <p className="text-blue-600 dark:text-blue-400 font-medium text-sm mt-0.5">{exp.company}</p>
-                      </div>
-                      <span className="px-3 py-1 bg-blue-100 dark:bg-blue-900/30 text-blue-700 dark:text-blue-300 rounded-full text-sm font-medium">{exp.period}</span>
+                  <div className="md:col-span-9 space-y-1.5">
+                    <div className="flex flex-wrap items-baseline gap-x-3 gap-y-1">
+                      <h3 className="font-display font-semibold text-lg text-zinc-950 dark:text-white">
+                        {exp.role}
+                      </h3>
+                      <span className="text-sm text-zinc-500 dark:text-zinc-400">
+                        · {exp.company}
+                      </span>
                     </div>
-                    <p className="text-gray-600 dark:text-gray-300 text-sm leading-relaxed">{exp.description}</p>
-                  </CardContent>
-                </Card>
-              </motion.div>
-            ))}
-          </div>
+                    <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-2xl">
+                      {exp.description}
+                    </p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          ) : (
+            <div className="divide-y divide-zinc-200 dark:divide-zinc-800 border-y border-zinc-200 dark:border-zinc-800">
+              {currentTimeline.map((item, index) => (
+                <div
+                  key={index}
+                  className="py-5 grid md:grid-cols-12 gap-2 md:gap-8 items-baseline"
+                >
+                  <div className="md:col-span-3 font-mono text-sm font-semibold text-zinc-900 dark:text-zinc-100">
+                    {item.year}
+                  </div>
+                  <div className="md:col-span-9 space-y-1">
+                    <h3 className="font-display font-semibold text-base text-zinc-950 dark:text-white">
+                      {item.title}
+                    </h3>
+                    <p className="text-sm text-zinc-600 dark:text-zinc-400">{item.desc}</p>
+                  </div>
+                </div>
+              ))}
+            </div>
+          )}
         </div>
+      </section>
 
-        {/* Certificates */}
-        <div>
-          <h3 className="text-3xl text-center mb-12">{t('about.certificates')}</h3>
-          <div className="space-y-12">
-            {currentCertificates.map((cert: any, index: number) => (
-              <motion.div
+      {/* CERTIFICATES */}
+      <section id="certificates" className="py-16 md:py-20 border-b border-zinc-200 dark:border-zinc-800/80">
+        <div className="container mx-auto px-4">
+          <div className="max-w-2xl mb-12">
+            <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+              {t('about.certificatesBadge')}
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white mb-2">
+              {t('about.certificates')}
+            </h2>
+            <p className="text-sm sm:text-base text-zinc-600 dark:text-zinc-400">
+              {t('about.certificatesSubtitle')}
+            </p>
+          </div>
+
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+            {currentCertificates.map((cert, index) => (
+              <button
                 key={index}
-                initial={{ opacity: 0, y: 30 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: index * 0.1 }}
-                viewport={{ once: true }}
-                className={`flex flex-col md:flex-row items-center gap-8 ${index % 2 === 1 ? 'md:flex-row-reverse' : ''}`}
+                type="button"
+                onClick={() => setSelectedCert(cert)}
+                className="group text-left rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#111114]/85 backdrop-blur-xs hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors cursor-pointer flex flex-col"
               >
-                <div className="w-full md:w-1/2">
-                  <div className="relative aspect-video bg-gray-200 rounded-xl overflow-hidden shadow-lg border border-gray-100 group">
-                    <img
-                      src={cert.image}
-                      alt={cert.title}
-                      className="w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
-                      onError={(e) => {
-                        (e.target as HTMLImageElement).src = 'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=1000';
-                      }}
-                    />
-                  </div>
+                <div className="aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800">
+                  <img
+                    src={cert.image}
+                    alt={cert.title}
+                    className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src =
+                        'https://images.unsplash.com/photo-1517694712202-14dd9538aa97?auto=format&fit=crop&q=80&w=1000';
+                    }}
+                  />
                 </div>
-                <div className="w-full md:w-1/2 space-y-4 text-left">
-                  <div className="inline-block px-3 py-1 bg-blue-100 text-blue-700 rounded-full text-sm font-medium">
-                    {cert.issuer}
+                <div className="p-5 flex-1 flex flex-col justify-between gap-3">
+                  <div>
+                    <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-1">
+                      {cert.issuer}
+                    </div>
+                    <h3 className="font-display font-semibold text-base text-zinc-950 dark:text-white mb-1.5">
+                      {cert.title}
+                    </h3>
+                    <p className="text-xs sm:text-sm text-zinc-600 dark:text-zinc-400 line-clamp-2">
+                      {cert.description}
+                    </p>
                   </div>
-                  <h4 className="text-2xl font-bold">{cert.title}</h4>
-                  <p className="text-gray-600 text-lg leading-relaxed">{cert.description}</p>
+                  <span className="inline-flex items-center gap-1 text-xs font-medium text-zinc-500 dark:text-zinc-400 group-hover:text-zinc-950 dark:group-hover:text-white transition-colors">
+                    <span>Preview</span>
+                    <ArrowUpRight size={13} strokeWidth={1.75} />
+                  </span>
                 </div>
-              </motion.div>
+              </button>
             ))}
           </div>
         </div>
 
-      </div>
-    </section>
+        {/* Certificate Lightbox */}
+        {selectedCert && (
+          <div
+            className="fixed inset-0 z-50 bg-black/75 backdrop-blur-xs flex items-center justify-center p-4"
+            onClick={() => setSelectedCert(null)}
+          >
+            <div
+              className="relative max-w-3xl w-full rounded-xl overflow-hidden bg-white dark:bg-zinc-900 border border-zinc-200 dark:border-zinc-800 shadow-2xl"
+              onClick={(e) => e.stopPropagation()}
+            >
+              <button
+                onClick={() => setSelectedCert(null)}
+                aria-label="Close"
+                className="absolute top-3 right-3 z-10 p-2 rounded-lg bg-black/60 text-white hover:bg-black transition-colors cursor-pointer"
+              >
+                <X size={16} />
+              </button>
+              <div className="aspect-video bg-zinc-100 dark:bg-zinc-950">
+                <img
+                  src={selectedCert.image}
+                  alt={selectedCert.title}
+                  className="w-full h-full object-contain"
+                />
+              </div>
+              <div className="p-6">
+                <div className="text-xs font-mono text-zinc-500 dark:text-zinc-400 mb-1">
+                  {selectedCert.issuer}
+                </div>
+                <h3 className="font-display font-semibold text-xl text-zinc-950 dark:text-white mb-1.5">
+                  {selectedCert.title}
+                </h3>
+                <p className="text-sm text-zinc-600 dark:text-zinc-400">
+                  {selectedCert.description}
+                </p>
+              </div>
+            </div>
+          </div>
+        )}
+      </section>
+    </div>
   );
 }

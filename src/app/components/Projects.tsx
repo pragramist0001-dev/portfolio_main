@@ -1,71 +1,126 @@
-import { ExternalLink, Github } from 'lucide-react';
-import { Card, CardContent, CardFooter, CardHeader } from './ui/card';
-import { Button } from './ui/button';
-import { Badge } from './ui/badge';
+import { useState } from 'react';
+import { ArrowUpRight } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
+import { projects, Project } from '../data/projectsData';
 
-import { projects } from '../data/projectsData';
+type FilterCategory = 'all' | 'fullstack' | 'frontend' | 'ecommerce';
 
 export function Projects() {
   const { t, language } = useLanguage();
-  // eslint-disable-next-line @typescript-eslint/no-explicit-any
-  const currentProjects = (projects as any)[language] || projects.en;
+  const [filter, setFilter] = useState<FilterCategory>('all');
+
+  const currentProjects: Project[] = projects[language] || projects.uz;
+
+  const filteredProjects =
+    filter === 'all'
+      ? currentProjects
+      : currentProjects.filter((p) => p.category === filter);
+
+  const filters: { id: FilterCategory; label: string }[] = [
+    { id: 'all', label: t('projects.filterAll') },
+    { id: 'fullstack', label: t('projects.filterFullstack') },
+    { id: 'frontend', label: t('projects.filterFrontend') },
+    { id: 'ecommerce', label: t('projects.filterEcommerce') },
+  ];
 
   return (
-    <section className="py-16">
+    <section id="projects" className="py-16 md:py-20 border-b border-zinc-200 dark:border-zinc-800/80">
       <div className="container mx-auto px-4">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl mb-4">{t('projects.title')}</h2>
-          <p className="text-xl text-gray-600 dark:text-gray-400 max-w-2xl mx-auto">
-            {t('projects.subtitle')}
-          </p>
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-6 mb-12">
+          <div className="max-w-xl">
+            <p className="text-xs font-mono uppercase tracking-widest text-zinc-500 dark:text-zinc-400 mb-2">
+              {t('projects.badge')}
+            </p>
+            <h2 className="font-display text-3xl sm:text-4xl font-bold tracking-tight text-zinc-950 dark:text-white mb-2">
+              {t('projects.title')}
+            </h2>
+            <p className="text-base text-zinc-600 dark:text-zinc-400">
+              {t('projects.subtitle')}
+            </p>
+          </div>
+
+          {/* Clean Tab Filter */}
+          <div className="inline-flex flex-wrap p-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 self-start">
+            {filters.map((item) => (
+              <button
+                key={item.id}
+                onClick={() => setFilter(item.id)}
+                className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
+                  filter === item.id
+                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
+                    : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
+                }`}
+              >
+                {item.label}
+              </button>
+            ))}
+          </div>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
-          {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-          {currentProjects.map((project: any, index: number) => (
-            <Card
+        {/* Projects Grid */}
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 gap-6">
+          {filteredProjects.map((project) => (
+            <article
               key={project.id}
-              data-aos="fade-up"
-              data-aos-delay={index * 100}
-              className="overflow-hidden hover:shadow-lg transition-shadow flex flex-col bg-white dark:bg-gray-900 border-gray-200 dark:border-gray-800"
+              className="group rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#111114]/85 backdrop-blur-xs hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors flex flex-col"
             >
-              <div className="aspect-video overflow-hidden">
+              <div className="aspect-video overflow-hidden bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800">
                 <img
                   src={project.image}
                   alt={project.title}
-                  className="w-full h-full object-cover hover:scale-105 transition-transform duration-300"
+                  className="w-full h-full object-cover group-hover:scale-[1.03] transition-transform duration-300"
                 />
               </div>
-              <CardHeader>
-                <h3 className="text-2xl">{project.title}</h3>
-              </CardHeader>
-              <CardContent className="flex-grow">
-                <p className="text-gray-600 dark:text-gray-400 mb-4">{project.description}</p>
-                <div className="flex flex-wrap gap-2">
-                  {/* eslint-disable-next-line @typescript-eslint/no-explicit-any */}
-                  {project.tags.map((tag: any) => (
-                    <Badge key={tag} variant="secondary">
-                      {tag}
-                    </Badge>
-                  ))}
+
+              <div className="p-5 flex-1 flex flex-col justify-between gap-5">
+                <div>
+                  <h3 className="font-display text-lg font-semibold text-zinc-950 dark:text-white mb-2">
+                    {project.title}
+                  </h3>
+                  <p className="text-sm text-zinc-600 dark:text-zinc-400 leading-relaxed mb-4">
+                    {project.description}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5">
+                    {project.tags.map((tag) => (
+                      <span
+                        key={tag}
+                        className="px-2 py-0.5 rounded bg-zinc-100 dark:bg-zinc-900 border border-zinc-200/80 dark:border-zinc-800 text-zinc-700 dark:text-zinc-300 text-xs font-mono"
+                      >
+                        {tag}
+                      </span>
+                    ))}
+                  </div>
                 </div>
-              </CardContent>
-              <CardFooter className="flex gap-3">
-                <Button variant="outline" size="sm" className="flex-1" asChild>
-                  <a href={project.github} target="_blank" rel="noopener noreferrer">
-                    <Github size={16} className="mr-2" />
-                    {t('projects.code')}
+
+                <div className="flex items-center justify-between pt-4 border-t border-zinc-200 dark:border-zinc-800/80 text-xs font-medium">
+                  <a
+                    href={project.github}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="inline-flex items-center gap-1 text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+                  >
+                    <span>{t('projects.code')}</span>
+                    <ArrowUpRight size={13} strokeWidth={1.75} />
                   </a>
-                </Button>
-                <Button size="sm" className="flex-1" asChild>
-                  <a href={project.demo} target="_blank" rel="noopener noreferrer">
-                    <ExternalLink size={16} className="mr-2" />
-                    {t('projects.demo')}
-                  </a>
-                </Button>
-              </CardFooter>
-            </Card>
+
+                  {project.demo ? (
+                    <a
+                      href={project.demo}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center gap-1 text-zinc-950 dark:text-white hover:underline"
+                    >
+                      <span>{t('projects.demo')}</span>
+                      <ArrowUpRight size={13} strokeWidth={1.75} />
+                    </a>
+                  ) : (
+                    <span className="text-zinc-400 dark:text-zinc-500 font-mono">
+                      {t('projects.noDemo')}
+                    </span>
+                  )}
+                </div>
+              </div>
+            </article>
           ))}
         </div>
       </div>

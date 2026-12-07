@@ -9,8 +9,8 @@ export function Loader({ variant = 'default', className = '' }: LoaderProps) {
     if (variant === 'inline') {
         return (
             <Loader2
-                className={`animate-spin text-white ${className}`}
-                size={20}
+                className={`animate-spin text-current ${className}`}
+                size={16}
             />
         );
     }

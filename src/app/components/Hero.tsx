@@ -1,182 +1,107 @@
-import { ArrowRight, Github, Linkedin, Mail, Download, Send, Instagram, Terminal } from 'lucide-react';
-import { Button } from './ui/button';
+import { ArrowRight, ArrowUpRight, ArrowDownToLine } from 'lucide-react';
 import { useLanguage } from '../context/LanguageContext';
-import { useEffect, useRef, useState } from 'react';
 
 interface HeroProps {
-  onNavigate: (view: string) => void;
+  onNavigateSection: (sectionId: string) => void;
 }
 
-function TypingText({ texts }: { texts: string[] }) {
-  const [display, setDisplay] = useState('');
-  const stateRef = useRef({
-    wordIdx: 0,
-    charPos: 0,
-    phase: 'typing' as 'typing' | 'wait' | 'deleting' | 'next',
-  });
-  const timerRef = useRef<any>(null);
-  const textsRef = useRef(texts);
-  textsRef.current = texts;
+const socialLinks = [
+  { name: 'GitHub', href: 'https://github.com/pragramist0001-dev' },
+  { name: 'LinkedIn', href: 'https://www.linkedin.com/in/azizbek-jo-rayev-2b3779384' },
+  { name: 'Telegram', href: 'https://t.me/w_CoDe_w' },
+  { name: 'Instagram', href: 'https://www.instagram.com/jorayevv.azizbek?igsh=bzEyM2ZwN2JzMXV2' },
+];
 
-  useEffect(() => {
-    const tick = () => {
-      const s = stateRef.current;
-      const words = textsRef.current;
-      const word = words[s.wordIdx] ?? '';
-
-      if (s.phase === 'typing') {
-        if (s.charPos < word.length) {
-          s.charPos += 1;
-          setDisplay(word.slice(0, s.charPos));
-          timerRef.current = setTimeout(tick, 90);
-        } else {
-          s.phase = 'wait';
-          timerRef.current = setTimeout(tick, 2200);
-        }
-      } else if (s.phase === 'wait') {
-        s.phase = 'deleting';
-        timerRef.current = setTimeout(tick, 50);
-      } else if (s.phase === 'deleting') {
-        if (s.charPos > 0) {
-          s.charPos -= 1;
-          setDisplay(word.slice(0, s.charPos));
-          timerRef.current = setTimeout(tick, 45);
-        } else {
-          s.phase = 'next';
-          timerRef.current = setTimeout(tick, 400);
-        }
-      } else {
-        s.wordIdx = (s.wordIdx + 1) % words.length;
-        s.charPos = 0;
-        s.phase = 'typing';
-        setDisplay('');
-        timerRef.current = setTimeout(tick, 100);
-      }
-    };
-
-    timerRef.current = setTimeout(tick, 300);
-    return () => { if (timerRef.current) clearTimeout(timerRef.current); };
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, []);
+export function Hero({ onNavigateSection }: HeroProps) {
+  const { t } = useLanguage();
 
   return (
-    <span className="text-transparent bg-clip-text bg-gradient-to-r from-blue-600 via-purple-600 to-pink-600">
-      {display}
-      <span
-        className="inline-block w-[2px] h-[1em] bg-purple-500 ml-1 align-middle"
-        style={{ animation: 'blink 0.8s step-end infinite' }}
-      />
-      <style>{`@keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }`}</style>
-    </span>
-  );
-}
-
-export function Hero({ onNavigate }: HeroProps) {
-  const { t, language } = useLanguage();
-
-  const typingTextsByLang: Record<string, string[]> = {
-    en: ['Full Stack Developer', 'Backend Instructor', 'DevOps Engineer', 'Freelancer'],
-    ru: ['Full Stack Разработчик', 'Backend Инструктор', 'DevOps Инженер', 'Фрилансер'],
-    uz: ["Full Stack Dasturchi", "Backend O'qituvchisi", 'DevOps Muhandis', 'Frilanser'],
-  };
-  const typingTexts = typingTextsByLang[language] ?? typingTextsByLang.en;
-
-  return (
-    <section className="relative min-h-[calc(100vh-80px)] flex items-center pt-16 md:pt-20 pb-20 overflow-hidden bg-gradient-to-br from-blue-50 via-purple-50 to-pink-50 dark:from-gray-900 dark:via-gray-800 dark:to-gray-950">
-      {/* Background decoration */}
-      <div className="absolute top-0 right-0 -translate-y-12 translate-x-1/3">
-        <div className="w-[600px] h-[600px] bg-gradient-to-br from-purple-400/20 to-pink-400/20 dark:from-purple-900/20 dark:to-pink-900/20 rounded-full blur-3xl" />
-      </div>
+    <section id="home" className="py-16 md:py-24 border-b border-zinc-200 dark:border-zinc-800/80">
       <div className="container mx-auto px-4">
-        <div className="grid md:grid-cols-2 gap-12 items-center">
-          <div className="space-y-6">
-
-            {/* Welcome badge */}
-            <div
-              data-aos="fade-down"
-              className="inline-flex items-center gap-2 px-4 py-2 bg-blue-100 dark:bg-blue-900/30 rounded-full text-blue-700 dark:text-blue-400 text-sm font-medium"
-            >
-              <span className="relative flex h-2 w-2">
-                <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-blue-400 opacity-75" />
-                <span className="relative inline-flex rounded-full h-2 w-2 bg-blue-600" />
-              </span>
-              {t('hero.welcome')}
-              <Terminal size={16} className="ml-1" />
+        <div className="grid lg:grid-cols-12 gap-12 lg:gap-14 items-center">
+          {/* Left: Clean Editorial CV Intro */}
+          <div className="lg:col-span-7 space-y-6">
+            {/* Status Line */}
+            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-zinc-600 dark:text-zinc-400">
+              <span className="w-2 h-2 rounded-full bg-emerald-500" />
+              <span>{t('hero.locationShort')}</span>
+              <span className="text-zinc-300 dark:text-zinc-700">/</span>
+              <span>{t('hero.badge')}</span>
             </div>
 
-            {/* Typing title */}
-            <h1 data-aos="fade-up" data-aos-delay="100" className="text-4xl md:text-6xl font-bold leading-tight min-h-[4rem]">
-              <TypingText key={language} texts={typingTexts} />
-            </h1>
+            {/* Name & Role */}
+            <div className="space-y-3">
+              <h1 className="font-display text-4xl sm:text-5xl lg:text-[3.5rem] font-bold tracking-tight text-zinc-950 dark:text-white leading-[1.08]">
+                {t('hero.name')}
+              </h1>
+              <p className="text-lg sm:text-xl font-medium text-zinc-700 dark:text-zinc-300">
+                {t('hero.title')}
+              </p>
+            </div>
 
-            {/* Main subtitle */}
-            <p data-aos="fade-up" data-aos-delay="200" className="text-xl text-gray-600 dark:text-gray-300">
+            {/* Bio */}
+            <p className="text-base text-zinc-600 dark:text-zinc-400 leading-relaxed max-w-xl">
               {t('hero.subtitle')}
             </p>
 
-            {/* Buttons */}
-            <div data-aos="fade-up" data-aos-delay="300" className="flex flex-wrap gap-4">
-              <Button onClick={() => onNavigate('projects')} size="lg" className="cursor-pointer">
-                {t('hero.viewProjects')}
-                <ArrowRight className="ml-2" size={20} />
-              </Button>
-              <Button onClick={() => onNavigate('contact')} variant="outline" size="lg" className="cursor-pointer">
-                {t('hero.getInTouch')}
-              </Button>
+            {/* Primary & Secondary Actions */}
+            <div className="flex flex-wrap items-center gap-3 pt-1">
+              <button
+                onClick={() => onNavigateSection('contact')}
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-zinc-900 text-white dark:bg-white dark:text-zinc-950 text-sm font-medium hover:opacity-90 transition-opacity cursor-pointer"
+              >
+                <span>{t('hero.getInTouch')}</span>
+                <ArrowRight size={16} strokeWidth={1.75} />
+              </button>
+
               <a
                 href="/cv.pdf"
                 download
-                className="inline-flex items-center gap-2 px-5 py-2.5 bg-gradient-to-r from-purple-600 to-pink-600 text-white rounded-lg font-medium text-sm hover:opacity-90 transition-opacity shadow-md"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
               >
-                <Download size={18} />
-                {t('hero.downloadCV')}
+                <ArrowDownToLine size={16} strokeWidth={1.75} />
+                <span>{t('hero.downloadCV')}</span>
               </a>
+
+              <button
+                onClick={() => onNavigateSection('projects')}
+                className="px-4 py-2.5 text-sm font-medium text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors cursor-pointer"
+              >
+                {t('hero.viewProjects')}
+              </button>
             </div>
 
-            {/* Social Links */}
-            <div data-aos="fade-up" data-aos-delay="400" className="flex gap-4 pt-4">
-              <a href="https://github.com/pragramist0001-dev" target="_blank" rel="noopener noreferrer"
-                className="p-2 hover:bg-white dark:hover:bg-gray-800 rounded-lg transition-colors text-gray-700 dark:text-gray-300">
-                <Github size={24} />
-              </a>
-              <a href="https://www.linkedin.com/in/azizbek-jo-rayev-2b3779384" target="_blank" rel="noopener noreferrer"
-                className="p-2 hover:bg-white dark:hover:bg-gray-800 rounded-lg transition-colors text-gray-700 dark:text-gray-300">
-                <Linkedin size={24} />
-              </a>
-              <a href="https://t.me/+4xtfMADcyV0zZTYy" target="_blank" rel="noopener noreferrer"
-                className="p-2 hover:bg-white dark:hover:bg-gray-800 rounded-lg transition-colors text-gray-700 dark:text-gray-300">
-                <Send size={24} />
-              </a>
-              <a href="https://www.instagram.com/jorayevv.azizbek?igsh=bzEyM2ZwN2JzMXV2" target="_blank" rel="noopener noreferrer"
-                className="p-2 hover:bg-white dark:hover:bg-gray-800 rounded-lg transition-colors text-gray-700 dark:text-gray-300">
-                <Instagram size={24} />
-              </a>
-              <a href="mailto:pragramist0001@gmail.com"
-                className="p-2 hover:bg-white dark:hover:bg-gray-800 rounded-lg transition-colors text-gray-700 dark:text-gray-300">
-                <Mail size={24} />
-              </a>
+            {/* Clean Text Social Links */}
+            <div className="pt-4 border-t border-zinc-200 dark:border-zinc-800/80 flex flex-wrap items-center gap-x-6 gap-y-2">
+              {socialLinks.map((social) => (
+                <a
+                  key={social.name}
+                  href={social.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex items-center gap-1 text-sm text-zinc-600 dark:text-zinc-400 hover:text-zinc-950 dark:hover:text-white transition-colors"
+                >
+                  <span>{social.name}</span>
+                  <ArrowUpRight size={14} strokeWidth={1.75} className="text-zinc-400" />
+                </a>
+              ))}
             </div>
-
           </div>
 
-          {/* Right: Image — original style */}
-          <div className="relative flex justify-center mt-10 md:mt-0" data-aos="zoom-in" data-aos-delay="500">
-            <div className="relative overflow-hidden flex justify-center items-center">
-              <img
-                src="/images/hero_main.jpg"
-                alt="Developer workspace"
-                className="w-72 h-72 md:w-[472px] md:h-[472px] rounded-md object-cover"
-              />
-              {/* Floating Code Symbols */}
-              <div className="absolute inset-0 pointer-events-none">
-                <div className="absolute top-10 left-10 text-4xl font-bold text-blue-600/30 animate-wiggle">{'</>'}</div>
-                <div className="absolute top-1/4 right-10 text-3xl font-bold text-purple-600/30 animate-wiggle" style={{ animationDelay: '0.5s' }}>{'{}'}</div>
-                <div className="absolute bottom-2/3 left-1/2 text-3xl font-bold text-pink-600/30 animate-wiggle" style={{ animationDelay: '1s' }}>{'()'}</div>
-                <div className="absolute top-1/2 right-1/4 text-2xl font-bold text-orange-600/30 animate-wiggle" style={{ animationDelay: '1.5s' }}>{'[]'}</div>
+          {/* Right: Clean Sharp-Framed Portrait */}
+          <div className="lg:col-span-5">
+            <div className="max-w-[380px] mx-auto lg:ml-auto lg:mr-0">
+              <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+                <img
+                  src="/images/hero_main.jpg"
+                  alt="Azizbek Jo'rayev"
+                  className="w-full aspect-[4/4.5] object-cover object-center"
+                />
+              </div>
+              <div className="mt-3 flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400 px-1">
+                <span>React · TypeScript · Node.js · Python · Docker</span>
               </div>
             </div>
-            <div className="absolute -bottom-16 right-36 w-32 h-32 bg-gradient-to-br from-blue-500 to-purple-500 rounded-full blur-3xl opacity-50 animate-pulse"></div>
-            <div className="absolute -top-6 -left-6 w-32 h-32 bg-gradient-to-br from-pink-500 to-orange-500 rounded-full blur-3xl opacity-50 animate-pulse"></div>
           </div>
         </div>
       </div>

@@ -4,19 +4,34 @@ export interface Project {
     description: string;
     image: string;
     tags: string[];
+    category: 'fullstack' | 'frontend' | 'ecommerce';
     github: string;
     demo: string;
+    featured?: boolean;
 }
 
 const projectsEn: Project[] = [
+    {
+        id: 'it-center-termiz',
+        title: 'IT Center Surxondaryo Platform',
+        description: 'Official educational platform for IT Center Termiz featuring offline/online course catalogs, mentor profiles, blog, Study Jobs career portal, and online enrollment.',
+        image: '/images/portfolio_itpark.png',
+        tags: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js'],
+        category: 'fullstack',
+        github: 'https://github.com/pragramist0001-dev',
+        demo: 'https://itparktermiz.duckdns.org/',
+        featured: true,
+    },
     {
         id: '1',
         title: 'Legal Consultancy Platform',
         description: 'A professional website for a law firm featuring appointment scheduling, case studies portfolio, and legal resources section.',
         image: '/images/portfolio_1.png',
         tags: ['React', 'Next.js', 'Tailwind CSS'],
+        category: 'frontend',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'dapper-zuccutto-b089bb.netlify.app',
+        demo: 'https://dapper-zuccutto-b089bb.netlify.app',
+        featured: true,
     },
     {
         id: '2',
@@ -24,8 +39,10 @@ const projectsEn: Project[] = [
         description: 'A full-featured online shopping platform with product filtering, shopping cart functionality, and secure payment integration.',
         image: '/images/portfolio_2.png',
         tags: ['React', 'Redux', 'Stripe'],
+        category: 'ecommerce',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: 'https://dapper-zuccutto-b089bb.netlify.app',
+        featured: true,
     },
     {
         id: '3',
@@ -33,8 +50,10 @@ const projectsEn: Project[] = [
         description: 'Corporate dashboard for automating business processes, managing workflows, and digital transformation of traditional services.',
         image: '/images/portfolio_3.png',
         tags: ['Vue.js', 'Firebase', 'Chart.js'],
+        category: 'fullstack',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'resplendent-axolotl-9b0b0b.netlify.app',
+        demo: 'https://resplendent-axolotl-9b0b0b.netlify.app',
+        featured: true,
     },
     {
         id: '4',
@@ -42,8 +61,9 @@ const projectsEn: Project[] = [
         description: 'Specialized e-commerce site for smartphones and gadgets. Features comparison tools and detailed technical specifications.',
         image: '/images/portfolio_4.png',
         tags: ['Next.js', 'TypeScript', 'Tailwind'],
+        category: 'ecommerce',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: '',
     },
     {
         id: '5',
@@ -51,8 +71,10 @@ const projectsEn: Project[] = [
         description: 'Online grocery and food delivery platform. Includes inventory management, fresh produce categories, and fast delivery tracking.',
         image: '/images/portfolio_5.png',
         tags: ['React', 'Node.js', 'MongoDB'],
+        category: 'fullstack',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'agrom24.netlify.app',
+        demo: 'https://agrom24.netlify.app',
+        featured: true,
     },
     {
         id: '6',
@@ -60,8 +82,9 @@ const projectsEn: Project[] = [
         description: 'Secure internet banking interface for account management, transaction history, and money transfers with high-level security.',
         image: '/images/portfolio_6.png',
         tags: ['React', 'Material UI', 'Security'],
+        category: 'fullstack',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: '',
     },
     {
         id: '7',
@@ -69,29 +92,44 @@ const projectsEn: Project[] = [
         description: 'Hotel reservation system allowing users to view rooms, check availability dates, and book stays with a seamless UI.',
         image: '/images/portfolio_7.png',
         tags: ['Next.js', 'Prisma', 'PostgreSQL'],
+        category: 'fullstack',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: '',
     },
     {
         id: '8',
         title: 'Furniture E-Commerce Store',
-        description: 'Discover Our New Collection',
+        description: 'Modern minimalist furniture showcase and online catalog with smooth browsing and collection discovery.',
         image: '/images/portfolio_8.png',
         tags: ['HTML', 'CSS', 'JavaScript'],
+        category: 'frontend',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'fluffy-naiad-3f6df2.netlify.app',
+        demo: 'https://fluffy-naiad-3f6df2.netlify.app',
     }
 ];
 
 const projectsRu: Project[] = [
+    {
+        id: 'it-center-termiz',
+        title: 'Платформа IT Center Сурхандарья',
+        description: 'Официальная образовательная платформа IT Center Термез с каталогом офлайн/онлайн-курсов, профилями менторов, блогом, карьерным разделом Study Jobs и онлайн-записью.',
+        image: '/images/portfolio_itpark.png',
+        tags: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js'],
+        category: 'fullstack',
+        github: 'https://github.com/pragramist0001-dev',
+        demo: 'https://itparktermiz.duckdns.org/',
+        featured: true,
+    },
     {
         id: '1',
         title: 'Юридическая Платформа',
         description: 'Корпоративный сайт для адвокатской фирмы с системой онлайн-записи, портфолио успешных дел и блогом.',
         image: '/images/portfolio_1.png',
         tags: ['React', 'Next.js', 'Tailwind CSS'],
+        category: 'frontend',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: 'https://dapper-zuccutto-b089bb.netlify.app',
+        featured: true,
     },
     {
         id: '2',
@@ -99,8 +137,10 @@ const projectsRu: Project[] = [
         description: 'Полнофункциональная платформа электронной коммерции с фильтрацией товаров, корзиной и интеграцией платежей.',
         image: '/images/portfolio_2.png',
         tags: ['React', 'Redux', 'Stripe'],
+        category: 'ecommerce',
         github: 'https://github.com/pragramist0001-dev',
         demo: 'https://dapper-zuccutto-b089bb.netlify.app',
+        featured: true,
     },
     {
         id: '3',
@@ -108,8 +148,10 @@ const projectsRu: Project[] = [
         description: 'Платформа для автоматизации бизнес-процессов, управления документооборотом и цифровой трансформации услуг.',
         image: '/images/portfolio_3.png',
         tags: ['Vue.js', 'Firebase', 'Chart.js'],
+        category: 'fullstack',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'resplendent-axolotl-9b0b0b.netlify.app',
+        demo: 'https://resplendent-axolotl-9b0b0b.netlify.app',
+        featured: true,
     },
     {
         id: '4',
@@ -117,8 +159,9 @@ const projectsRu: Project[] = [
         description: 'Специализированный маркетплейс для продажи смартфонов и гаджетов с функцией сравнения характеристик.',
         image: '/images/portfolio_4.png',
         tags: ['Next.js', 'TypeScript', 'Tailwind'],
+        category: 'ecommerce',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: '',
     },
     {
         id: '5',
@@ -126,8 +169,10 @@ const projectsRu: Project[] = [
         description: 'Онлайн-магазин продуктов питания и агропродукции. Удобный каталог, управление запасами и быстрая доставка.',
         image: '/images/portfolio_5.png',
         tags: ['React', 'Node.js', 'MongoDB'],
+        category: 'fullstack',
         github: 'https://github.com/pragramist0001-dev',
         demo: 'https://agrom24.netlify.app',
+        featured: true,
     },
     {
         id: '6',
@@ -135,8 +180,9 @@ const projectsRu: Project[] = [
         description: 'Защищенный интерфейс интернет-банкинга для управления счетами, просмотра истории и денежных переводов.',
         image: '/images/portfolio_6.png',
         tags: ['React', 'Material UI', 'Security'],
+        category: 'fullstack',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: '',
     },
     {
         id: '7',
@@ -144,29 +190,44 @@ const projectsRu: Project[] = [
         description: 'Система резервирования номеров для отелей с возможностью выбора дат, просмотра номеров и оплаты.',
         image: '/images/portfolio_7.png',
         tags: ['Next.js', 'Prisma', 'PostgreSQL'],
+        category: 'fullstack',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: '',
     },
     {
         id: '8',
-        title: 'Furniture E-Commerce Store',
-        description: 'Discover Our New Collection',
+        title: 'Магазин Мебели',
+        description: 'Современный минималистичный каталог мебели с удобным просмотром коллекций и карточек товаров.',
         image: '/images/portfolio_8.png',
         tags: ['HTML', 'CSS', 'JavaScript'],
+        category: 'frontend',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: 'https://fluffy-naiad-3f6df2.netlify.app',
     }
 ];
 
 const projectsUz: Project[] = [
+    {
+        id: 'it-center-termiz',
+        title: 'IT Center Surxondaryo Platformasi',
+        description: "IT Center Termiz uchun rasmiy ta'lim platformasi: offline va online kurslar katalogi, mentorlar, blog, Study Jobs karyera bo'limi hamda kursga onlayn yozilish tizimi.",
+        image: '/images/portfolio_itpark.png',
+        tags: ['React', 'TypeScript', 'Tailwind CSS', 'Node.js'],
+        category: 'fullstack',
+        github: 'https://github.com/pragramist0001-dev',
+        demo: 'https://itparktermiz.duckdns.org/',
+        featured: true,
+    },
     {
         id: '1',
         title: 'Advokatlik Xizmatlari',
         description: 'Yuridik firmalar uchun professional veb-sayt. Onlayn qabul, tajriba va huquqiy maslahatlar bo\'limini o\'z ichiga oladi.',
         image: '/images/portfolio_1.png',
         tags: ['React', 'Next.js', 'Tailwind CSS'],
+        category: 'frontend',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: 'https://dapper-zuccutto-b089bb.netlify.app',
+        featured: true,
     },
     {
         id: '2',
@@ -174,8 +235,10 @@ const projectsUz: Project[] = [
         description: 'Barcha qulayliklarga ega onlayn savdo platformasi. Mahsulotlarni saralash, savat va xavfsiz to\'lov tizimi mavjud.',
         image: '/images/portfolio_2.png',
         tags: ['React', 'Redux', 'Stripe'],
+        category: 'ecommerce',
         github: 'https://github.com/pragramist0001-dev',
         demo: 'https://dapper-zuccutto-b089bb.netlify.app',
+        featured: true,
     },
     {
         id: '3',
@@ -183,8 +246,10 @@ const projectsUz: Project[] = [
         description: 'Biznes jarayonlarini avtomatlashtirish, hujjat aylanishini boshqarish va xizmatlarni raqamlashtirish uchun dashboard.',
         image: '/images/portfolio_3.png',
         tags: ['Vue.js', 'Firebase', 'Chart.js'],
+        category: 'fullstack',
         github: 'https://github.com/pragramist0001-dev',
         demo: 'https://resplendent-axolotl-9b0b0b.netlify.app',
+        featured: true,
     },
     {
         id: '4',
@@ -192,8 +257,9 @@ const projectsUz: Project[] = [
         description: 'Smartfon va gadjetlar savdosiga ixtisoslashgan sayt. Texnik xususiyatlarni taqqoslash va qulay qidiruv imkoniyati.',
         image: '/images/portfolio_4.png',
         tags: ['Next.js', 'TypeScript', 'Tailwind'],
+        category: 'ecommerce',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: '',
     },
     {
         id: '5',
@@ -201,8 +267,10 @@ const projectsUz: Project[] = [
         description: 'Oziq-ovqat va qishloq xo\'jaligi mahsulotlari uchun onlayn bozor. Yetkazib berish va ombor boshqaruvini o\'z ichiga oladi.',
         image: '/images/portfolio_5.png',
         tags: ['React', 'Node.js', 'MongoDB'],
+        category: 'fullstack',
         github: 'https://github.com/pragramist0001-dev',
         demo: 'https://agrom24.netlify.app',
+        featured: true,
     },
     {
         id: '6',
@@ -210,8 +278,9 @@ const projectsUz: Project[] = [
         description: 'Xavfsiz bank tizimi interfeysi. Hisoblarni boshqarish, o\'tkazmalar tarixi va to\'lovlarni amalga oshirish interfeysi.',
         image: '/images/portfolio_6.png',
         tags: ['React', 'Material UI', 'Security'],
+        category: 'fullstack',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: '',
     },
     {
         id: '7',
@@ -219,17 +288,19 @@ const projectsUz: Project[] = [
         description: 'Mehmonxonalar uchun zamonaviy bron qilish tizimi. Xonalarni ko\'rish, sanalarni tanlash va onlayn to\'lov qilish imkoniyati.',
         image: '/images/portfolio_7.png',
         tags: ['Next.js', 'Prisma', 'PostgreSQL'],
+        category: 'fullstack',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: '',
     },
     {
         id: '8',
-        title: 'Furniture E-Commerce Store',
-        description: 'Discover Our New Collection',
+        title: 'Mebel Do\'koni Katalogi',
+        description: 'Zamonaviy minimalistik mebel kolleksiyalari va onlayn katalog interfeysi.',
         image: '/images/portfolio_8.png',
         tags: ['HTML', 'CSS', 'JavaScript'],
+        category: 'frontend',
         github: 'https://github.com/pragramist0001-dev',
-        demo: 'https://example.com',
+        demo: 'https://fluffy-naiad-3f6df2.netlify.app',
     }
 ];
 
