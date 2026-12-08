@@ -40,14 +40,14 @@ export function Projects() {
           </div>
 
           {/* Clean Tab Filter */}
-          <div className="inline-flex flex-wrap p-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 self-start">
+          <div className="inline-flex flex-wrap p-1 rounded-lg border border-zinc-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:shadow-none self-start">
             {filters.map((item) => (
               <button
                 key={item.id}
                 onClick={() => setFilter(item.id)}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                   filter === item.id
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
+                    ? 'bg-zinc-900 text-white dark:bg-zinc-800 dark:text-white shadow-xs'
                     : 'text-zinc-600 dark:text-zinc-400 hover:text-zinc-900 dark:hover:text-zinc-200'
                 }`}
               >
@@ -62,7 +62,7 @@ export function Projects() {
           {filteredProjects.map((project) => (
             <article
               key={project.id}
-              className="group rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#111114]/85 backdrop-blur-xs hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors flex flex-col"
+              className="group rounded-xl overflow-hidden border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-[#111114]/85 backdrop-blur-xs shadow-[0_2px_8px_rgba(15,23,42,0.04)] dark:shadow-none hover:shadow-[0_8px_24px_rgba(15,23,42,0.08)] hover:border-zinc-300 dark:hover:border-zinc-600 transition-all flex flex-col"
             >
               <div className="aspect-video overflow-hidden bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800">
                 <img

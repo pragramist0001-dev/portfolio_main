@@ -27,11 +27,11 @@ export function Services() {
           </p>
         </div>
 
-        <div className="grid md:grid-cols-2 lg:grid-cols-3 border-t border-l border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
+        <div className="grid md:grid-cols-2 lg:grid-cols-3 border-t border-l border-zinc-200/90 dark:border-zinc-800 rounded-xl overflow-hidden shadow-[0_2px_8px_rgba(15,23,42,0.04)] dark:shadow-none">
           {serviceItems.map((service) => (
             <div
               key={service.key}
-              className="p-6 border-r border-b border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#0f0f12]/80 backdrop-blur-xs flex flex-col justify-between gap-4"
+              className="p-6 border-r border-b border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-[#0f0f12]/80 backdrop-blur-xs flex flex-col justify-between gap-4"
             >
               <div>
                 <div className="font-mono text-xs text-zinc-400 dark:text-zinc-500 mb-3">

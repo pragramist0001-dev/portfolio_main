@@ -6,6 +6,7 @@ import { Home } from './components/Home';
 import { Footer } from './components/Footer';
 import { Toaster } from './components/ui/sonner';
 import { ConstellationBackground } from './components/ui/ConstellationBackground';
+import { Loader } from './components/ui/loader';
 
 const SECTION_IDS = ['home', 'about', 'skills', 'experience', 'projects', 'blog', 'contact'];
 
@@ -45,7 +46,8 @@ export default function App() {
   return (
     <ThemeProvider attribute="class" defaultTheme="dark" enableSystem>
       <LanguageProvider>
-        <div className="min-h-screen flex flex-col relative font-sans bg-white text-zinc-950 dark:bg-[#0c0c0e] dark:text-zinc-100">
+        <div className="min-h-screen flex flex-col relative font-sans bg-[#F4F5F7] text-zinc-900 dark:bg-[#0c0c0e] dark:text-zinc-100">
+          <Loader />
           <ConstellationBackground />
 
           <Header activeSection={activeSection} onNavigateSection={handleNavigateSection} />

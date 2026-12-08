@@ -95,7 +95,7 @@ ${formData.message}
         <div className="grid lg:grid-cols-12 gap-10 items-start">
           {/* Left 5 cols: Direct Contact Table */}
           <div className="lg:col-span-5 space-y-6">
-            <div className="rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#111114]/85 backdrop-blur-xs divide-y divide-zinc-200 dark:divide-zinc-800">
+            <div className="rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-[#111114]/85 backdrop-blur-xs shadow-[0_2px_8px_rgba(15,23,42,0.04)] dark:shadow-none divide-y divide-zinc-200/80 dark:divide-zinc-800">
               {/* Availability */}
               <div className="p-4 flex items-center gap-2.5 text-sm text-zinc-700 dark:text-zinc-300">
                 <span className="w-2 h-2 rounded-full bg-emerald-500 shrink-0" />
@@ -181,7 +181,7 @@ ${formData.message}
             <a
               href="/cv.pdf"
               download
-              className="flex items-center justify-between p-4 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-zinc-50 dark:bg-zinc-900/60 hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors"
+              className="flex items-center justify-between p-4 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-zinc-900/60 shadow-[0_2px_8px_rgba(15,23,42,0.04)] dark:shadow-none hover:border-zinc-300 dark:hover:border-zinc-600 transition-colors"
             >
               <div>
                 <div className="font-display font-semibold text-sm text-zinc-950 dark:text-white">
@@ -199,7 +199,7 @@ ${formData.message}
           </div>
 
           {/* Right 7 cols: Direct Message Form */}
-          <div className="lg:col-span-7 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#111114]/85 backdrop-blur-xs p-6 sm:p-8">
+          <div className="lg:col-span-7 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-[#111114]/85 backdrop-blur-xs shadow-[0_2px_8px_rgba(15,23,42,0.04)] dark:shadow-none p-6 sm:p-8">
             <div className="mb-6">
               <h3 className="font-display text-xl font-semibold text-zinc-950 dark:text-white">
                 {t('contact.directTitle')}

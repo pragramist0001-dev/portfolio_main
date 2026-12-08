@@ -40,7 +40,7 @@ export function Header({ activeSection, onNavigateSection }: HeaderProps) {
   };
 
   return (
-    <header className="sticky top-0 z-50 bg-white/85 dark:bg-[#0c0c0e]/85 backdrop-blur-md border-b border-zinc-200 dark:border-zinc-800/80">
+    <header className="sticky top-0 z-50 bg-white/90 dark:bg-[#0c0c0e]/85 backdrop-blur-md border-b border-zinc-200/90 dark:border-zinc-800/80 shadow-[0_1px_3px_rgba(15,23,42,0.04)] dark:shadow-none">
       <div className="container mx-auto px-4 h-16 flex items-center justify-between gap-4">
         {/* Minimal Brand Name */}
         <button
@@ -80,7 +80,7 @@ export function Header({ activeSection, onNavigateSection }: HeaderProps) {
         {/* Desktop Actions */}
         <div className="hidden md:flex items-center gap-3">
           {/* Language switcher */}
-          <div className="flex items-center border border-zinc-200 dark:border-zinc-800 rounded-lg p-0.5 text-xs font-mono">
+          <div className="flex items-center bg-zinc-100/90 dark:bg-zinc-900 border border-zinc-200/90 dark:border-zinc-800 rounded-lg p-0.5 text-xs font-mono">
             {languages.map((lang) => (
               <button
                 key={lang.code}

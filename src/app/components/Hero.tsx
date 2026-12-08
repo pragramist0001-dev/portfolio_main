@@ -22,7 +22,7 @@ export function Hero({ onNavigateSection }: HeroProps) {
           {/* Left: Clean Editorial CV Intro */}
           <div className="lg:col-span-7 space-y-6">
             {/* Status Line */}
-            <div className="inline-flex items-center gap-2 text-xs sm:text-sm font-mono text-zinc-600 dark:text-zinc-400">
+            <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/90 dark:bg-zinc-900/80 border border-zinc-200/90 dark:border-zinc-800 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:shadow-none text-xs font-mono text-zinc-700 dark:text-zinc-300">
               <span className="w-2 h-2 rounded-full bg-emerald-500" />
               <span>{t('hero.locationShort')}</span>
               <span className="text-zinc-300 dark:text-zinc-700">/</span>
@@ -57,7 +57,7 @@ export function Hero({ onNavigateSection }: HeroProps) {
               <a
                 href="/cv.pdf"
                 download
-                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg border border-zinc-300 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 transition-colors"
+                className="inline-flex items-center gap-2 px-5 py-2.5 rounded-lg bg-white dark:bg-transparent border border-zinc-300/90 dark:border-zinc-700 text-zinc-800 dark:text-zinc-200 text-sm font-medium hover:bg-zinc-100 dark:hover:bg-zinc-900 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:shadow-none transition-colors"
               >
                 <ArrowDownToLine size={16} strokeWidth={1.75} />
                 <span>{t('hero.downloadCV')}</span>
@@ -91,11 +91,11 @@ export function Hero({ onNavigateSection }: HeroProps) {
           {/* Right: Clean Sharp-Framed Portrait */}
           <div className="lg:col-span-5">
             <div className="max-w-[380px] mx-auto lg:ml-auto lg:mr-0">
-              <div className="rounded-2xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-zinc-100 dark:bg-zinc-900">
+              <div className="rounded-2xl overflow-hidden border border-zinc-200/90 dark:border-zinc-800 bg-white dark:bg-zinc-900 p-1.5 shadow-[0_14px_34px_rgba(15,23,42,0.08)] dark:shadow-none">
                 <img
                   src="/images/hero_main.jpg"
                   alt="Azizbek Jo'rayev"
-                  className="w-full aspect-[4/4.5] object-cover object-center"
+                  className="w-full aspect-[4/4.5] rounded-xl object-cover object-center"
                 />
               </div>
               <div className="mt-3 flex items-center justify-between text-xs font-mono text-zinc-500 dark:text-zinc-400 px-1">

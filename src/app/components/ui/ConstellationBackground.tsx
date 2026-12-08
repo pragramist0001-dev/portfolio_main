@@ -83,9 +83,9 @@ export function ConstellationBackground() {
       ctx.clearRect(0, 0, width, height);
       const isDark = resolvedTheme !== 'light';
 
-      // Subtle architectural dot grid matching the reference
+      // Subtle architectural dot grid matching both light & dark modes
       const gridStep = 44;
-      ctx.fillStyle = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(100, 116, 139, 0.14)';
+      ctx.fillStyle = isDark ? 'rgba(148, 163, 184, 0.14)' : 'rgba(15, 23, 42, 0.12)';
       for (let gx = (gridStep / 2); gx < width; gx += gridStep) {
         for (let gy = (gridStep / 2); gy < height; gy += gridStep) {
           ctx.fillRect(gx, gy, 1.2, 1.2);
@@ -115,7 +115,7 @@ export function ConstellationBackground() {
           const dist = Math.hypot(dx, dy);
 
           if (dist < maxDist) {
-            const lineAlpha = (1 - dist / maxDist) * (isDark ? 0.34 : 0.28);
+            const lineAlpha = (1 - dist / maxDist) * (isDark ? 0.34 : 0.26);
             ctx.beginPath();
             ctx.strokeStyle = isDark
               ? `rgba(16, 185, 129, ${lineAlpha})`
@@ -150,7 +150,7 @@ export function ConstellationBackground() {
         ctx.arc(p.x, p.y, p.radius, 0, Math.PI * 2);
         ctx.fillStyle = isDark
           ? `rgba(16, 185, 129, ${p.alpha})`
-          : `rgba(5, 150, 105, ${p.alpha * 0.85})`;
+          : `rgba(5, 150, 105, ${Math.min(0.85, p.alpha * 0.95)})`;
         ctx.fill();
       }
 

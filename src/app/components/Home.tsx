@@ -25,7 +25,7 @@ export function Home({ onNavigateSection }: HomeProps) {
       <Hero onNavigateSection={onNavigateSection} />
 
       {/* Clean Typographic Stats Strip */}
-      <section className="border-b border-zinc-200 dark:border-zinc-800/80 bg-zinc-50/50 dark:bg-[#0f0f12]/50 backdrop-blur-[2px]">
+      <section className="border-b border-zinc-200/90 dark:border-zinc-800/80 bg-white/85 dark:bg-[#0f0f12]/60 backdrop-blur-xs">
         <div className="container mx-auto px-4">
           <div className="grid grid-cols-2 md:grid-cols-4 divide-y md:divide-y-0 md:divide-x divide-zinc-200 dark:divide-zinc-800">
             {statsData.map((stat) => (

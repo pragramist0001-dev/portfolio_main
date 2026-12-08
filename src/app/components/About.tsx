@@ -340,7 +340,7 @@ export function About() {
             </div>
 
             {/* Right: Clean Key-Value CV Sheet */}
-            <div className="lg:col-span-5 rounded-xl border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#111114]/85 backdrop-blur-xs p-6">
+            <div className="lg:col-span-5 rounded-xl border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-[#111114]/85 backdrop-blur-xs shadow-[0_2px_8px_rgba(15,23,42,0.04)] dark:shadow-none p-6">
               <div className="flex items-center justify-between mb-5">
                 <h3 className="font-display font-semibold text-base text-zinc-950 dark:text-white">
                   {t('about.personalInfo')}
@@ -423,11 +423,11 @@ export function About() {
             </p>
           </div>
 
-          <div className="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-zinc-200 dark:border-zinc-800 rounded-xl overflow-hidden">
+          <div className="grid sm:grid-cols-2 lg:grid-cols-3 border-t border-l border-zinc-200/90 dark:border-zinc-800 rounded-xl overflow-hidden shadow-[0_2px_8px_rgba(15,23,42,0.04)] dark:shadow-none">
             {skillGroups.map((group) => (
               <div
                 key={group.category}
-                className="p-6 border-r border-b border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#0f0f12]/80 backdrop-blur-xs"
+                className="p-6 border-r border-b border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-[#0f0f12]/80 backdrop-blur-xs"
               >
                 <h3 className="font-display font-semibold text-base text-zinc-950 dark:text-white mb-4">
                   {group.category}
@@ -462,12 +462,12 @@ export function About() {
             </div>
 
             {/* Clean Tab Switcher */}
-            <div className="inline-flex p-1 rounded-lg border border-zinc-200 dark:border-zinc-800 bg-zinc-100/70 dark:bg-zinc-900 self-start">
+            <div className="inline-flex p-1 rounded-lg border border-zinc-200/90 dark:border-zinc-800 bg-white/90 dark:bg-zinc-900 shadow-[0_1px_2px_rgba(15,23,42,0.04)] dark:shadow-none self-start">
               <button
                 onClick={() => setExpTab('experience')}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                   expTab === 'experience'
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
+                    ? 'bg-zinc-900 text-white dark:bg-zinc-800 dark:text-white shadow-xs'
                     : 'text-zinc-600 dark:text-zinc-400'
                 }`}
               >
@@ -477,7 +477,7 @@ export function About() {
                 onClick={() => setExpTab('timeline')}
                 className={`px-3.5 py-1.5 rounded-md text-xs font-medium transition-colors cursor-pointer ${
                   expTab === 'timeline'
-                    ? 'bg-white dark:bg-zinc-800 text-zinc-950 dark:text-white shadow-xs'
+                    ? 'bg-zinc-900 text-white dark:bg-zinc-800 dark:text-white shadow-xs'
                     : 'text-zinc-600 dark:text-zinc-400'
                 }`}
               >
@@ -556,7 +556,7 @@ export function About() {
                 key={index}
                 type="button"
                 onClick={() => setSelectedCert(cert)}
-                className="group text-left rounded-xl overflow-hidden border border-zinc-200 dark:border-zinc-800 bg-white/90 dark:bg-[#111114]/85 backdrop-blur-xs hover:border-zinc-400 dark:hover:border-zinc-600 transition-colors cursor-pointer flex flex-col"
+                className="group text-left rounded-xl overflow-hidden border border-zinc-200/90 dark:border-zinc-800 bg-white/95 dark:bg-[#111114]/85 backdrop-blur-xs shadow-[0_2px_8px_rgba(15,23,42,0.04)] dark:shadow-none hover:shadow-[0_8px_24px_rgba(15,23,42,0.08)] hover:border-zinc-300 dark:hover:border-zinc-600 transition-all cursor-pointer flex flex-col"
               >
                 <div className="aspect-video w-full overflow-hidden bg-zinc-100 dark:bg-zinc-900 border-b border-zinc-200 dark:border-zinc-800">
                   <img

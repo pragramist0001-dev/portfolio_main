@@ -16,7 +16,7 @@ export function Footer({ onNavigateSection }: FooterProps) {
   const { t } = useLanguage();
 
   return (
-    <footer className="border-t border-zinc-200 dark:border-zinc-800/80 py-10">
+    <footer className="border-t border-zinc-200/90 dark:border-zinc-800/80 bg-white/75 dark:bg-transparent backdrop-blur-xs py-10">
       <div className="container mx-auto px-4">
         <div className="flex flex-col md:flex-row items-start md:items-center justify-between gap-6 pb-8 border-b border-zinc-200 dark:border-zinc-800/80">
           <div>
